@@ -1,0 +1,16 @@
+proyecto:
+  nombre: priorizacion_ejercicio
+  idioma: es
+  resolucion_espacial_m: 30
+
+territorio_piloto:
+  nombre: Zona de amortiguamiento de Río Plátano
+  codigo_pais: HND
+
+areas_de_estudio:
+  catalogo: config/roi_catalog.csv
+  permitir_roi_personalizado: true
+
+entornos:
+  - CDSE JupyterLab
+  - Google Colab

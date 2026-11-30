@@ -1,0 +1,2 @@
+roi_id,country_code,name,type,file_path,source,description,status
+rio_platano_amortiguamiento,HND,Zona de amortiguamiento de Río Plátano,,data/roi/HND/rio_platano_amortiguamiento.gpkg,,,incorporado

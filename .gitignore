@@ -1,0 +1,33 @@
+# Datos descargados y productos locales (los ROI de referencia se mantienen)
+data/downloads/
+data/interim/
+data/processed/
+outputs/
+results/
+
+# Credenciales y configuración local sensible
+.env
+.env.*
+!.env.example
+credentials/
+secrets/
+*.pem
+*.key
+
+# Archivos temporales, cachés y estado local de Python/Jupyter
+*.tmp
+*.temp
+*.swp
+*.swo
+*.log
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+venv/
+.venv/
+env/
+
