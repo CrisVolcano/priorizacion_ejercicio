@@ -4,6 +4,7 @@ data/interim/
 data/processed/
 outputs/
 results/
+workspace_restauracion/
 
 # Credenciales y configuración local sensible
 .env
@@ -17,6 +18,7 @@ secrets/
 # Archivos temporales, cachés y estado local de Python/Jupyter
 *.tmp
 *.temp
+*.part
 *.swp
 *.swo
 *.log

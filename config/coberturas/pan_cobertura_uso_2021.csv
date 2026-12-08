@@ -1,0 +1,35 @@
+code,label,group,forest_status,color,note
+1,Bosque latifoliado mixto maduro,1,1,#005800,
+2,Bosque latifoliado mixto secundario,1,1,#00a600,
+3,Bosque de mangle,1,1,#6800b5,
+4,Bosque de orey,1,1,#007544,
+5,Bosque de cativo,1,1,#00a884,
+6,Bosque de rafia,1,1,#808000,
+7,Bosque plantado de coníferas,2,2,#133c2a,Plantación forestal explícita; mantener separada de bosque natural.
+8,Bosque plantado de latifoliadas,2,2,#546b2e,Plantación forestal explícita; mantener separada de bosque natural.
+9,Rastrojo y vegetación arbustiva,7,3,#94d900,Rastrojo y vegetación arbustiva: no equiparar automáticamente a bosque o uso productivo.
+10,Vegetación herbácea,8,0,#daf57c,Vegetación herbácea: no equivale a pasto productivo.
+11,Vegetación baja inundable,10,0,#00ffa6,
+12,Afloramiento rocoso y tierra desnuda,13,0,#8d8d8d,
+13,Playa y arenal natural,13,0,#e6e6e6,
+14,Café,4,0,#422f00,Uso productivo; no demuestra ausencia ni cantidad de árboles.
+15,Cítrico,4,0,#ffaa00,Uso productivo; no demuestra ausencia ni cantidad de árboles.
+16,Palma aceitera,4,0,#ff7734,Uso productivo; no demuestra ausencia ni cantidad de árboles.
+17,Plátano/banano,4,0,#cd764d,Uso productivo; no demuestra ausencia ni cantidad de árboles.
+18,Otro cultivo permanente,4,0,#ffdcb8,Uso productivo; no demuestra ausencia ni cantidad de árboles.
+19,Arroz,3,0,#cdcd00,
+20,Caña de azúcar,17,0,#ffa77e,Cultivo específico; no forzar equivalencia anual/permanente.
+21,Horticultura mixta,3,0,#cd5c5c,
+22,Maíz,3,0,#bb8f8f,
+23,Piña,17,0,#ffffa8,Cultivo específico; no forzar equivalencia anual/permanente.
+24,Otro cultivo anual,3,0,#ffdb00,
+25,Área heterogénea de producción agropecuaria,6,0,#a87900,Clase mixta; no repartir entre cultivos y pastos sin información adicional.
+26,Pasto,5,0,#ffff00,Pasto según leyenda; el mapa no verifica manejo o actividad ganadera actual.
+27,Superficie de agua,11,0,#80f1e6,
+28,Área poblada,12,0,#ff0000,
+29,Infraestructura,12,0,#990000,
+30,Explotación minera,15,0,#a600cc,
+31,Estanque para acuicultura,14,0,#ff73ff,
+32,Salinera,14,0,#d2d2ff,
+33,Albinas,10,0,#f0f0f0,Albinas: conservar clase original; verificar definición ecológica en protocolo nacional.
+0,Código 0 sin definición en la tabla VAT entregada,0,255,#d81b60,El TIFF declara NoData=255. Conservar 0 como código no interpretado; no convertirlo automáticamente en NoData.

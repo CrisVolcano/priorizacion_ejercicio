@@ -1,0 +1,45 @@
+{
+  "dataset_id": "hnd_mapa_forestal_2024",
+  "name": "Honduras · Mapa Forestal 2024",
+  "year": 2024,
+  "country_codes": [
+    "HND"
+  ],
+  "scope": "nacional",
+  "relative_input": "MapaForestal_2024/MapaForestal_2024.tif",
+  "legend": "config/coberturas/hnd_mapa_forestal_2024.csv",
+  "roi_id": "rio_platano_amortiguamiento",
+  "roi_path": "data/roi/HND/rio_platano_amortiguamiento.gpkg",
+  "provider": "Atribución ICF/SIGMOF indicada en contexto; metadatos oficiales pendientes de completar",
+  "license": "Por verificar; no presumir permiso de redistribución pública",
+  "source_sha256": "caf352ba0becf001f4edcd8528adf61a61bd77af95f5305a238bb9681f8e04de",
+  "bytes": 147350106,
+  "crs": "EPSG:4326",
+  "shape": [
+    39434,
+    69150
+  ],
+  "resolution": [
+    8.983152842844388e-05,
+    8.983152840318761e-05
+  ],
+  "bounds": [
+    -89.3606315397731,
+    12.978949056,
+    -83.1487813489462,
+    16.5213655470513
+  ],
+  "bounds_wgs84": [
+    -89.3606315397731,
+    12.978949056,
+    -83.1487813489462,
+    16.5213655470513
+  ],
+  "nodata": 0.0,
+  "dtype": "uint8",
+  "blocks": [
+    256,
+    256
+  ],
+  "note": "Grilla nueva de preparación; no se atribuye a una ejecución CDSE histórica"
+}

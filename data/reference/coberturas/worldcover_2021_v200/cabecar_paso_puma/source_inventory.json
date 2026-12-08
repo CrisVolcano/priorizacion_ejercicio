@@ -1,0 +1,76 @@
+{
+  "dataset_id": "worldcover_2021_v200",
+  "name": "Costa Rica · ESA WorldCover 2021 v200",
+  "year": 2021,
+  "country_codes": [
+    "CRI"
+  ],
+  "scope": "global",
+  "acquisition": {
+    "provider": "ESA WorldCover consortium",
+    "year": 2021,
+    "version": "v200",
+    "bounds_wgs84": [
+      -83.25556317884381,
+      9.387399929168181,
+      -82.86276761616745,
+      9.753934769782242
+    ],
+    "tiles": [
+      {
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09W084_Map.tif",
+        "tile": "N09W084",
+        "year": 2021,
+        "version": "v200",
+        "bytes": 16874917,
+        "etag": "\"99b4a28e183a2166e5eeadccd1ef6c33-3\"",
+        "last_modified": "Wed, 26 Oct 2022 12:37:37 GMT",
+        "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+        "license": "CC BY 4.0",
+        "doi": "10.5281/zenodo.7254221",
+        "sha256": "db9ad89166fd62e84f90a6d81f61e6fa083bab6ee508ba547cce57ceb76a9ec3"
+      }
+    ],
+    "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+    "license": "CC BY 4.0",
+    "doi": "10.5281/zenodo.7254221"
+  },
+  "legend": "config/coberturas/worldcover_2021_v200.csv",
+  "roi_id": "cabecar_paso_puma",
+  "roi_path": "data/roi/CRI/Cabecar_Paso_puma.gpkg",
+  "provider": "ESA WorldCover consortium",
+  "version": "v200",
+  "license": "CC BY 4.0",
+  "doi": "10.5281/zenodo.7254221",
+  "source_url": "https://esa-worldcover.org/en/data-access",
+  "source_sha256": "db9ad89166fd62e84f90a6d81f61e6fa083bab6ee508ba547cce57ceb76a9ec3",
+  "bytes": 16874917,
+  "crs": "EPSG:4326",
+  "shape": [
+    36000,
+    36000
+  ],
+  "resolution": [
+    8.333333333333333e-05,
+    8.333333333333333e-05
+  ],
+  "bounds": [
+    -84.0,
+    9.0,
+    -81.0,
+    12.0
+  ],
+  "bounds_wgs84": [
+    -84.0,
+    9.0,
+    -81.0,
+    12.0
+  ],
+  "nodata": 0.0,
+  "dtype": "uint8",
+  "blocks": [
+    1024,
+    1024
+  ],
+  "note": "Grilla nueva de preparación; no se atribuye a una ejecución CDSE histórica"
+}

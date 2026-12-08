@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "notebooks": [
+    {"file": "notebooks/01_datos_base.ipynb", "title": "01 · Datos base", "depends_on": [], "optional": false},
+    {"file": "notebooks/02A_dinamica_forestal_y_usos.ipynb", "title": "02A · Dinámica forestal y usos", "depends_on": ["01"], "optional": false},
+    {"file": "notebooks/02B_relieve_y_vegetacion.ipynb", "title": "02B · Relieve y vegetación", "depends_on": ["01"], "optional": false},
+    {"file": "notebooks/02C_caracterizacion_hidrografica.ipynb", "title": "02C · Caracterización hidrográfica", "depends_on": ["01"], "optional": false},
+    {"file": "notebooks/02D_estructura_y_conectividad_forestal.ipynb", "title": "02D · Estructura y conectividad forestal", "depends_on": ["01"], "optional": false},
+    {"file": "notebooks/03A_priorizacion_multicriterio.ipynb", "title": "03A · Priorización multicriterio", "depends_on": ["02A", "02B", "02C", "02D"], "optional": false},
+    {"file": "notebooks/03B_interpretacion_territorial.ipynb", "title": "03B · Interpretación territorial", "depends_on": ["03A"], "optional": false},
+    {"file": "notebooks/03C_sensibilidad_opcional.ipynb", "title": "03C · Sensibilidad opcional", "depends_on": ["03A"], "optional": true}
+  ]
+}

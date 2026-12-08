@@ -1,0 +1,215 @@
+[
+  {
+    "dataset_id": "hnd_mapa_forestal_2024",
+    "name": "Honduras · Mapa Forestal 2024",
+    "year": 2024,
+    "country_codes": [
+      "HND"
+    ],
+    "scope": "nacional",
+    "relative_input": "MapaForestal_2024/MapaForestal_2024.tif",
+    "legend": "config/coberturas/hnd_mapa_forestal_2024.csv",
+    "roi_id": "rio_platano_amortiguamiento",
+    "roi_path": "data/roi/HND/rio_platano_amortiguamiento.gpkg",
+    "provider": "Atribución ICF/SIGMOF indicada en contexto; metadatos oficiales pendientes de completar",
+    "license": "Por verificar; no presumir permiso de redistribución pública",
+    "source_sha256": "caf352ba0becf001f4edcd8528adf61a61bd77af95f5305a238bb9681f8e04de",
+    "bytes": 147350106,
+    "crs": "EPSG:4326",
+    "shape": [
+      39434,
+      69150
+    ],
+    "resolution": [
+      8.983152842844388e-05,
+      8.983152840318761e-05
+    ],
+    "bounds": [
+      -89.3606315397731,
+      12.978949056,
+      -83.1487813489462,
+      16.5213655470513
+    ],
+    "bounds_wgs84": [
+      -89.3606315397731,
+      12.978949056,
+      -83.1487813489462,
+      16.5213655470513
+    ],
+    "nodata": 0.0,
+    "dtype": "uint8",
+    "blocks": [
+      256,
+      256
+    ],
+    "note": "Grilla nueva de preparación; no se atribuye a una ejecución CDSE histórica"
+  },
+  {
+    "dataset_id": "pan_cobertura_uso_2021",
+    "name": "Panamá · Cobertura boscosa y uso del suelo 2021 · 1:25 000",
+    "year": 2021,
+    "country_codes": [
+      "PAN"
+    ],
+    "scope": "nacional",
+    "relative_input": "CoberturaBocosaUsoSuelo_2021_25k_TIF (1)/CoberturaBocosaUsoSuelo_2021_25k.tif",
+    "legend": "config/coberturas/pan_cobertura_uso_2021.csv",
+    "roi_id": "panama_subcuencas",
+    "roi_path": "data/roi/PAN/Panama_subcuencas_clip.gpkg",
+    "provider": "Por confirmar en documentación institucional; archivo proporcionado por el usuario",
+    "license": "No indicada en el XML entregado; verificar antes de redistribución pública",
+    "source_sha256": "0bd270f446ed0e3556194cec2301419384accfc90fe9f6d62f3a4e16c8f626a8",
+    "bytes": 59757998,
+    "crs": "EPSG:32617",
+    "shape": [
+      27051,
+      64969
+    ],
+    "resolution": [
+      10.0,
+      10.0
+    ],
+    "bounds": [
+      273978.5979000004,
+      796245.6926000006,
+      923668.5979000004,
+      1066755.6926000006
+    ],
+    "bounds_wgs84": [
+      -83.05970032302274,
+      7.18744104790367,
+      -77.14132971150194,
+      9.65034946442941
+    ],
+    "nodata": 255.0,
+    "dtype": "uint8",
+    "blocks": [
+      128,
+      128
+    ],
+    "note": "Grilla nueva de preparación; no se atribuye a una ejecución CDSE histórica"
+  },
+  {
+    "dataset_id": "trifinio_cobertura_uso_2024",
+    "name": "Trifinio · Uso y cobertura de la tierra 2024",
+    "year": 2024,
+    "country_codes": [
+      "GTM",
+      "HND",
+      "SLV"
+    ],
+    "scope": "regional",
+    "relative_input": "mapa_uso_cobertura_2024/mapa_uso_cobertura_trifinio_2024_r.tif",
+    "legend": "config/coberturas/trifinio_cobertura_uso_2024.csv",
+    "roi_id": "trifinio_macizo",
+    "roi_path": "data/roi/GTM/trifinio_macizo_validado.gpkg",
+    "provider": "CATIE / Comisión Trinacional del Plan Trifinio / proyecto BLF, según metadatos entregados",
+    "license": "Creative Commons Attribution 4.0, según metadatos .qmd",
+    "source_sha256": "ab8ce9f7f480d76fcb7296c53e0aca5577d828a92b2cda9e68b37ba79f504acd",
+    "bytes": 535622811,
+    "crs": "EPSG:32616",
+    "shape": [
+      10791,
+      12406
+    ],
+    "resolution": [
+      9.999705811704013,
+      10.00015543508478
+    ],
+    "bounds": [
+      191231.7632,
+      1561888.3189,
+      315288.1135,
+      1669799.9962
+    ],
+    "bounds_wgs84": [
+      -89.87216073263998,
+      14.111056591464045,
+      -88.7111220845591,
+      15.097213408533703
+    ],
+    "nodata": 1000000000.0,
+    "dtype": "float32",
+    "blocks": [
+      1,
+      12406
+    ],
+    "note": "Grilla nueva de preparación; no se atribuye a una ejecución CDSE histórica"
+  },
+  {
+    "dataset_id": "worldcover_2021_v200",
+    "name": "Costa Rica · ESA WorldCover 2021 v200",
+    "year": 2021,
+    "country_codes": [
+      "CRI"
+    ],
+    "scope": "global",
+    "acquisition": {
+      "provider": "ESA WorldCover consortium",
+      "year": 2021,
+      "version": "v200",
+      "bounds_wgs84": [
+        -83.25556317884381,
+        9.387399929168181,
+        -82.86276761616745,
+        9.753934769782242
+      ],
+      "tiles": [
+        {
+          "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09W084_Map.tif",
+          "tile": "N09W084",
+          "year": 2021,
+          "version": "v200",
+          "bytes": 16874917,
+          "etag": "\"99b4a28e183a2166e5eeadccd1ef6c33-3\"",
+          "last_modified": "Wed, 26 Oct 2022 12:37:37 GMT",
+          "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+          "license": "CC BY 4.0",
+          "doi": "10.5281/zenodo.7254221",
+          "sha256": "db9ad89166fd62e84f90a6d81f61e6fa083bab6ee508ba547cce57ceb76a9ec3"
+        }
+      ],
+      "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "doi": "10.5281/zenodo.7254221"
+    },
+    "legend": "config/coberturas/worldcover_2021_v200.csv",
+    "roi_id": "cabecar_paso_puma",
+    "roi_path": "data/roi/CRI/Cabecar_Paso_puma.gpkg",
+    "provider": "ESA WorldCover consortium",
+    "version": "v200",
+    "license": "CC BY 4.0",
+    "doi": "10.5281/zenodo.7254221",
+    "source_url": "https://esa-worldcover.org/en/data-access",
+    "source_sha256": "db9ad89166fd62e84f90a6d81f61e6fa083bab6ee508ba547cce57ceb76a9ec3",
+    "bytes": 16874917,
+    "crs": "EPSG:4326",
+    "shape": [
+      36000,
+      36000
+    ],
+    "resolution": [
+      8.333333333333333e-05,
+      8.333333333333333e-05
+    ],
+    "bounds": [
+      -84.0,
+      9.0,
+      -81.0,
+      12.0
+    ],
+    "bounds_wgs84": [
+      -84.0,
+      9.0,
+      -81.0,
+      12.0
+    ],
+    "nodata": 0.0,
+    "dtype": "uint8",
+    "blocks": [
+      1024,
+      1024
+    ],
+    "note": "Grilla nueva de preparación; no se atribuye a una ejecución CDSE histórica"
+  }
+]

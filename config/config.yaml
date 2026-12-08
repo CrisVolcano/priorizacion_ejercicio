@@ -7,6 +7,11 @@ territorio_piloto:
   nombre: Zona de amortiguamiento de Río Plátano
   codigo_pais: HND
 
+ejecucion_referencia_reportada:
+  nombre: Culmí
+  entorno: CDSE
+  nota: La geometría disponible se conserva con su nombre original; no se asume identidad entre delimitaciones.
+
 areas_de_estudio:
   catalogo: config/roi_catalog.csv
   permitir_roi_personalizado: true

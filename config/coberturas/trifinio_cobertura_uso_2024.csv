@@ -1,0 +1,10 @@
+code,label,group,forest_status,color,note
+1,Bosque latifoliado,1,1,#3b7532,
+2,Bosque de coníferas,1,1,#a3cc51,
+3,Bosque seco,1,1,#1bec37,
+4,Pasturas,5,0,#dfdfc2,Pasturas según fuente; discutir manejo y condición local.
+5,Matorral,7,3,#ccb879,"Aunque nivel_1 vectorial dice Ganadería y pastos, Matorral no demuestra uso ganadero; conservar separado."
+6,Cultivos anuales,3,0,#ab7029,
+7,Cultivos permanentes / Café,4,0,#af963c,Cultivos permanentes / Café combinados: no separar café ni inferir sombra.
+8,Cuerpos de agua,11,0,#4682b4,
+9,Suelo desnudo / impermeable,16,0,#c8c8c8,"Clase conjunta suelo desnudo/impermeable; no separar asentamientos, infraestructura y suelo desnudo."

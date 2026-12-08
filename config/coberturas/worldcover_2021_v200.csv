@@ -1,0 +1,12 @@
+code,label,group,forest_status,color,note
+10,Cobertura arbórea,18,3,#006400,"Puede incluir árboles en usos distintos; no equivale a bosque natural ni identifica agroforestería."
+20,Cobertura arbustiva,7,3,#ffbb22,"No demuestra abandono, degradación ni uso productivo."
+30,Pastizal / cobertura herbácea,8,0,#ffff4c,"No confirma uso ganadero; no homologar a pasto productivo."
+40,Cultivos,19,0,#f096ff,"No identifica cultivo específico ni sistema productivo; no forzar equivalencia anual/permanente."
+50,Superficie construida,12,0,#fa0000,"Cobertura construida; el cruce no añade restricciones al índice B."
+60,Suelo desnudo / vegetación escasa,13,0,#b4b4b4,"No implica automáticamente degradación ni aptitud para plantar árboles."
+70,Nieve y hielo permanentes,21,0,#f0f0f0,"Conservar clase global aunque no se espere en el ROI."
+80,Agua permanente,11,0,#0064c8,"Conservar clase; no actualizar automáticamente la máscara histórica de A/B."
+90,Humedal herbáceo,10,0,#0096a0,"Ecosistema húmedo; no equiparar a pasto ganadero ni a superficie para expansión arbórea."
+95,Manglares,22,3,#00cf75,"Conservar ecosistema específico; no equiparar la definición global de dosel con bosque de referencia JRC."
+100,Musgos y líquenes,20,0,#fae6a0,"Conservar clase global; no interpretar como uso productivo."

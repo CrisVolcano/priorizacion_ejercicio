@@ -1,2 +1,5 @@
 roi_id,country_code,name,type,file_path,source,description,status
 rio_platano_amortiguamiento,HND,Zona de amortiguamiento de Río Plátano,,data/roi/HND/rio_platano_amortiguamiento.gpkg,,,incorporado
+trifinio_macizo,GTM,Macizo Trifinio,,data/roi/GTM/trifinio_macizo_validado.gpkg,Archivo proporcionado por el usuario,Copia con geometría útil; original conserva tres registros vacíos; territorio regional,incorporado
+panama_subcuencas,PAN,Subcuencas de Panamá,,data/roi/PAN/Panama_subcuencas_clip.gpkg,Archivo proporcionado por el usuario,Cuatro polígonos; revisar atributos y delimitación para la aplicación territorial,incorporado
+cabecar_paso_puma,CRI,Cabécar - Paso Puma,,data/roi/CRI/Cabecar_Paso_puma.gpkg,Archivo proporcionado por el usuario,Cobertura global WorldCover 2021 v200 preparada; no mapa nacional detallado de usos,incorporado

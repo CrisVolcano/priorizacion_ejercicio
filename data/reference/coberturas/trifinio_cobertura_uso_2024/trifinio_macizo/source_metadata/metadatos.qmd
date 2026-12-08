@@ -1,0 +1,52 @@
+<!DOCTYPE qgis PUBLIC 'http://mrcc.com/qgis.dtd' 'SYSTEM'>
+<qgis version="3.40.15-Bratislava">
+  <identifier>/home/cbrenes/GIS/trifinio/mapa_uso_cobertura_v050226_2.tif</identifier>
+  <parentidentifier></parentidentifier>
+  <language>ESP</language>
+  <type>dataset</type>
+  <title>Mapa de uso y coberetura de la tierra de la Región Trifinio, 2024, Región Trifinio. Centroámerica</title>
+  <abstract>El mapa de uso y cobertura de la tierra de la Región Trifinio 2024 fue elaborado a partir de imágenes Sentinel-2 y técnicas de clasificación supervisada, con el objetivo de establecer una línea base cartográfica homogénea y actualizable para un territorio trinacional compartido por Guatemala, Honduras y El Salvador. El proceso fue liderado por el CATIE (Centro Agronómico Tropical de Investigación y Enseñanza), en coordinación con la Comisión Trinacional del Plan Trifinio, en el marco del proyecto Paisajes Resilientes y Biodiversos del Norte de Mesoamérica (BLF). El producto está diseñado para apoyar el monitoreo territorial, la planificación del uso del suelo y la gestión sostenible de los recursos naturales, y cuenta con documentación metodológica que facilita su reproducción y actualización futura.</abstract>
+  <keywords vocabulary="gmd:topicCategory">
+    <keyword>Agropecuaria</keyword>
+    <keyword>Aguas interiores</keyword>
+    <keyword>ecosistemas</keyword>
+    <keyword>uso de la tierra</keyword>
+  </keywords>
+  <contact>
+    <name>Alejandra Martínez-Salinas</name>
+    <organization>CATIE</organization>
+    <position>Coordinadora, Unidad Bosques y Biodiversidad en Paisajes Productivos</position>
+    <voice></voice>
+    <fax></fax>
+    <email>amartinez@catie.ac.cr</email>
+    <role>distributor</role>
+  </contact>
+  <links/>
+  <dates/>
+  <fees></fees>
+  <rights></rights>
+  <license>Creative Commons Attribution 4.0</license>
+  <encoding></encoding>
+  <crs>
+    <spatialrefsys nativeFormat="Wkt">
+      <wkt>PROJCRS["WGS 84 / UTM zone 16N",BASEGEOGCRS["WGS 84",ENSEMBLE["World Geodetic System 1984 ensemble",MEMBER["World Geodetic System 1984 (Transit)"],MEMBER["World Geodetic System 1984 (G730)"],MEMBER["World Geodetic System 1984 (G873)"],MEMBER["World Geodetic System 1984 (G1150)"],MEMBER["World Geodetic System 1984 (G1674)"],MEMBER["World Geodetic System 1984 (G1762)"],MEMBER["World Geodetic System 1984 (G2139)"],ELLIPSOID["WGS 84",6378137,298.257223563,LENGTHUNIT["metre",1]],ENSEMBLEACCURACY[2.0]],PRIMEM["Greenwich",0,ANGLEUNIT["degree",0.0174532925199433]],ID["EPSG",4326]],CONVERSION["UTM zone 16N",METHOD["Transverse Mercator",ID["EPSG",9807]],PARAMETER["Latitude of natural origin",0,ANGLEUNIT["degree",0.0174532925199433],ID["EPSG",8801]],PARAMETER["Longitude of natural origin",-87,ANGLEUNIT["degree",0.0174532925199433],ID["EPSG",8802]],PARAMETER["Scale factor at natural origin",0.9996,SCALEUNIT["unity",1],ID["EPSG",8805]],PARAMETER["False easting",500000,LENGTHUNIT["metre",1],ID["EPSG",8806]],PARAMETER["False northing",0,LENGTHUNIT["metre",1],ID["EPSG",8807]]],CS[Cartesian,2],AXIS["(E)",east,ORDER[1],LENGTHUNIT["metre",1]],AXIS["(N)",north,ORDER[2],LENGTHUNIT["metre",1]],USAGE[SCOPE["Navigation and medium accuracy spatial referencing."],AREA["Between 90°W and 84°W, northern hemisphere between equator and 84°N, onshore and offshore. Belize. Canada - Manitoba; Nunavut; Ontario. Costa Rica. Cuba. Ecuador - Galapagos. El Salvador. Guatemala. Honduras. Mexico. Nicaragua. United States (USA)."],BBOX[0,-90,84,-84]],ID["EPSG",32616]]</wkt>
+      <proj4>+proj=utm +zone=16 +datum=WGS84 +units=m +no_defs</proj4>
+      <srsid>3100</srsid>
+      <srid>32616</srid>
+      <authid>EPSG:32616</authid>
+      <description>WGS 84 / UTM zone 16N</description>
+      <projectionacronym>utm</projectionacronym>
+      <ellipsoidacronym>EPSG:7030</ellipsoidacronym>
+      <geographicflag>false</geographicflag>
+    </spatialrefsys>
+  </crs>
+  <extent>
+    <spatial minx="179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368" miny="179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368" maxx="-179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368" maxz="0" dimensions="2" crs="EPSG:32616" minz="0" maxy="-179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368"/>
+    <temporal>
+      <period>
+        <start></start>
+        <end></end>
+      </period>
+    </temporal>
+  </extent>
+</qgis>

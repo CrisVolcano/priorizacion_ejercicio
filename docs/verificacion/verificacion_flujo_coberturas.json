@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-08",
+  "scope": "Control funcional sintético de software; no piloto territorial ni ejecución en CDSE",
+  "regression_reference": "tests/fixtures/02A_control_sintetico.npz",
+  "02A_matches_numerical_reference": "ok",
+  "03B_matches_candidate_reference": "ok",
+  "03B_without_cover_full_execution": "ok",
+  "02A_cover_section_independent": "ok",
+  "03A_input_rasters_unchanged": "ok",
+  "candidate_sites_and_order_unchanged": "ok",
+  "priority_area_closure_and_denominator": "ok",
+  "site_composition": "ok",
+  "optional_html_layer": "ok",
+  "explicit_opt_out_and_A_only": "ok",
+  "synthetic_priority_ha": 72.09,
+  "notebook_sources_unchanged": "ok"
+}

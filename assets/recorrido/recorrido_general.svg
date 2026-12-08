@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="430" viewBox="0 0 1600 430">
+<defs><marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#788b82"/></marker><filter id="sombra" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity="0.25"/></filter></defs>
+<rect width="1600" height="430" fill="#ffffff"/>
+<rect x="215" y="40" width="205" height="360" rx="22" fill="#edf3f7" stroke="#bacbd7" stroke-width="2"/>
+<text x="233" y="70" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="bold" fill="#365d76" text-anchor="start" >NIVEL 01 · Conocer</text>
+<rect x="448" y="40" width="465" height="360" rx="22" fill="#edf3e9" stroke="#bfceb7" stroke-width="2"/>
+<text x="466" y="70" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="bold" fill="#436747" text-anchor="start" >NIVEL 02 · Diagnosticar</text>
+<rect x="933" y="40" width="465" height="360" rx="22" fill="#f7f1e5" stroke="#d9c9a7" stroke-width="2"/>
+<text x="951" y="70" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="bold" fill="#795a2e" text-anchor="start" >NIVEL 03 · Decidir</text>
+<path d="M192,215 H228" stroke="#788b82" stroke-width="2.2" fill="none" marker-end="url(#punta)" opacity="1.0"/>
+<path d="M403,215 H444" stroke="#788b82" stroke-width="2.2" fill="none" marker-end="url(#punta)" opacity="1.0"/>
+<path d="M913,215 H923 V152 H946" stroke="#788b82" stroke-width="2.2" fill="none" marker-end="url(#punta)" opacity="1.0"/>
+<path d="M1160,152 H1166" stroke="#788b82" stroke-width="2.2" fill="none" marker-end="url(#punta)" opacity="1.0"/>
+<path d="M1055,222 V234" stroke="#788b82" stroke-width="2.2" fill="none" stroke-dasharray="6 5" marker-end="url(#punta)" opacity="1.0"/>
+<path d="M1380,152 H1405 V215 H1411" stroke="#788b82" stroke-width="2.2" fill="none" marker-end="url(#punta)" opacity="1.0"/>
+<g opacity="1.0">
+<rect x="20" y="140" width="172" height="150" rx="14" fill="#f0f3f1" stroke="#c6d0ca" stroke-width="1.6"/>
+<text x="106.0" y="190" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="bold" fill="#4f6b5f" text-anchor="middle" >Punto de partida</text>
+<text x="106.0" y="216" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="bold" fill="#243b35" text-anchor="middle" >¿Dónde</text>
+<text x="106.0" y="238" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="bold" fill="#243b35" text-anchor="middle" >conviene empezar</text>
+<text x="106.0" y="260" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="bold" fill="#243b35" text-anchor="middle" >a restaurar?</text>
+</g>
+<g opacity="1.0">
+<rect x="232" y="145" width="171" height="140" rx="14" fill="#ffffff" stroke="#bacbd7" stroke-width="1.6"/>
+<text x="317.5" y="195" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="bold" fill="#365d76" text-anchor="middle" >01</text>
+<text x="317.5" y="221" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="bold" fill="#243b35" text-anchor="middle" >Conocer</text>
+<text x="317.5" y="243" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="bold" fill="#243b35" text-anchor="middle" >el territorio</text>
+<text x="317.5" y="275" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="normal" fill="#5b6f66" text-anchor="middle" >Área de estudio · 30 m</text>
+</g>
+<g opacity="1.0">
+<rect x="465" y="82" width="210" height="140" rx="14" fill="#ffffff" stroke="#bfceb7" stroke-width="1.6"/>
+<text x="570.0" y="132" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="bold" fill="#436747" text-anchor="middle" >02A</text>
+<text x="570.0" y="158" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="bold" fill="#243b35" text-anchor="middle" >La historia</text>
+<text x="570.0" y="180" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="bold" fill="#243b35" text-anchor="middle" >del bosque</text>
+<text x="570.0" y="212" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="normal" fill="#5b6f66" text-anchor="middle" >Pérdidas y usos</text>
+</g>
+<g opacity="1.0">
+<rect x="685" y="82" width="210" height="140" rx="14" fill="#ffffff" stroke="#bfceb7" stroke-width="1.6"/>
+<text x="790.0" y="132" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="bold" fill="#436747" text-anchor="middle" >02B</text>
+<text x="790.0" y="158" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="bold" fill="#243b35" text-anchor="middle" >Relieve</text>
+<text x="790.0" y="180" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="bold" fill="#243b35" text-anchor="middle" >y vegetación</text>
+<text x="790.0" y="212" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="normal" fill="#5b6f66" text-anchor="middle" >Pendiente · NDVI</text>
+</g>
+<g opacity="1.0">
+<rect x="465" y="238" width="210" height="140" rx="14" fill="#ffffff" stroke="#bfceb7" stroke-width="1.6"/>
+<text x="570.0" y="288" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="bold" fill="#436747" text-anchor="middle" >02C</text>
+<text x="570.0" y="314" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="bold" fill="#243b35" text-anchor="middle" >El agua</text>
+<text x="570.0" y="336" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="bold" fill="#243b35" text-anchor="middle" >y sus orillas</text>
+<text x="570.0" y="368" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="normal" fill="#5b6f66" text-anchor="middle" >Cauces y franjas</text>
+</g>
+<g opacity="1.0">
+<rect x="685" y="238" width="210" height="140" rx="14" fill="#ffffff" stroke="#bfceb7" stroke-width="1.6"/>
+<text x="790.0" y="288" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="bold" fill="#436747" text-anchor="middle" >02D</text>
+<text x="790.0" y="314" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="bold" fill="#243b35" text-anchor="middle" >Los fragmentos</text>
+<text x="790.0" y="336" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="bold" fill="#243b35" text-anchor="middle" >del bosque</text>
+<text x="790.0" y="368" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="normal" fill="#5b6f66" text-anchor="middle" >Parches y conexiones</text>
+</g>
+<g opacity="1.0">
+<rect x="950" y="82" width="210" height="140" rx="14" fill="#ffffff" stroke="#d9c9a7" stroke-width="1.6"/>
+<text x="1055.0" y="132" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="bold" fill="#795a2e" text-anchor="middle" >03A</text>
+<text x="1055.0" y="158" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="bold" fill="#243b35" text-anchor="middle" >Decidir</text>
+<text x="1055.0" y="180" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="bold" fill="#243b35" text-anchor="middle" >con criterios</text>
+<text x="1055.0" y="212" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="normal" fill="#5b6f66" text-anchor="middle" >Modelos A y B</text>
+</g>
+<g opacity="1.0">
+<rect x="1170" y="82" width="210" height="140" rx="14" fill="#ffffff" stroke="#d9c9a7" stroke-width="1.6"/>
+<text x="1275.0" y="132" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="bold" fill="#795a2e" text-anchor="middle" >03B</text>
+<text x="1275.0" y="158" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="bold" fill="#243b35" text-anchor="middle" >Leer y explicar</text>
+<text x="1275.0" y="180" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="bold" fill="#243b35" text-anchor="middle" >el mapa</text>
+<text x="1275.0" y="212" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="normal" fill="#5b6f66" text-anchor="middle" >Sitios y fichas</text>
+</g>
+<g opacity="1.0">
+<rect x="950" y="238" width="210" height="140" rx="14" fill="#ffffff" stroke="#d9c9a7" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="1055.0" y="288" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="bold" fill="#795a2e" text-anchor="middle" >03C · opcional</text>
+<text x="1055.0" y="314" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="bold" fill="#243b35" text-anchor="middle" >¿Y si decidimos</text>
+<text x="1055.0" y="336" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="bold" fill="#243b35" text-anchor="middle" >distinto?</text>
+<text x="1055.0" y="368" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="normal" fill="#5b6f66" text-anchor="middle" >Sensibilidad</text>
+</g>
+<g opacity="1.0">
+<rect x="1415" y="140" width="165" height="150" rx="14" fill="#e0ebe3" stroke="#a8bdad" stroke-width="1.6"/>
+<text x="1497.5" y="190" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="bold" fill="#436747" text-anchor="middle" >Mesa territorial</text>
+<text x="1497.5" y="216" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="bold" fill="#243b35" text-anchor="middle" >Del mapa</text>
+<text x="1497.5" y="238" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="bold" fill="#243b35" text-anchor="middle" >a la decisión</text>
+<text x="1497.5" y="270" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="normal" fill="#5b6f66" text-anchor="middle" >ROAM · Modelo C</text>
+</g>
+</svg>

@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-08",
+  "dataset_id": "worldcover_2021_v200",
+  "roi_id": "cabecar_paso_puma",
+  "scope": "Recorte real WorldCover; prioridad sintética para comprobar cruce; ejecución local sin red",
+  "offline_cache": "ok",
+  "tiles": [
+    "N09W084"
+  ],
+  "raw_source_sha256": "db9ad89166fd62e84f90a6d81f61e6fa083bab6ee508ba547cce57ceb76a9ec3",
+  "matching_roi_and_automatic_preselection": "ok",
+  "independent_01_and_original_codes": "ok",
+  "02_characterization_without_network": "ok",
+  "03B_global_classes_and_area_closure": "ok",
+  "sites_map_html_and_input_preservation": "ok",
+  "wrong_roi_rejected_without_replacing_selection": "ok",
+  "coverage": {
+    "roi": {
+      "cells": 639632,
+      "source_valid_cells": 639632,
+      "coverage_pct": 100.0,
+      "mapped_pct": 100.0
+    },
+    "context": {
+      "cells": 1324392,
+      "source_valid_cells": 1324392,
+      "coverage_pct": 100.0,
+      "mapped_pct": 100.0
+    }
+  },
+  "roi_area_ha": 57566.88
+}

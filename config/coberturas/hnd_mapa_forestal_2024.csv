@@ -1,0 +1,24 @@
+code,label,group,forest_status,color,note
+1,Bosque Latifoliado Siempre Verde,1,1,#006300,
+2,Bosque De Conifera,1,1,#427d11,
+3,Bosque Mixto,1,1,#4d5100,
+4,Bosque Latifoliado Deciduo,1,1,#8ca038,
+5,Bosque De Mangle,1,1,#9f1fee,
+6,Cultivos De Ciclo Corto,3,0,#ffc0cc,
+7,Musaceas,4,0,#004200,
+8,Caña De Azucar,17,0,#851f4f,Se conserva cultivo específico sin forzar equivalencia anual/permanente entre leyendas.
+9,Café,4,0,#c58000,Uso productivo que puede contener árboles; no inferir porcentaje de copa ni sombra.
+11,Frutales,4,0,#8775ad,Uso productivo que puede contener árboles; no inferir porcentaje de copa ni sombra.
+12,Palma Africana,4,0,#33615f,Uso productivo que puede contener árboles; no inferir porcentaje de copa ni sombra.
+13,Vegetación Arbustiva/Matorral,7,3,#cccccc,Matorral: condición forestal transicional/indeterminada; no asumir uso productivo.
+14,Pastizales,5,0,#f7f45a,Pastizales según fuente; no confirma actividad ganadera ni descarta pastizal natural.
+15,Sabana De Bosque de Pino,9,3,#f4f4db,Sabana de pino: conservar ecosistema abierto; no equiparar a pasto ganadero ni cerrar el dosel automáticamente.
+16,Humedales Con Vegetación,10,0,#ffa600,
+17,Cuerpos De Agua,11,0,#0000ff,
+18,Camaroneras/Salineras,14,0,#00006f,
+19,Asentamiento,12,0,#f60909,
+20,Suelo,13,0,#7f7f7f,
+21,Playa,13,0,#ffffff,
+23,Bancos De Arena,13,0,#00ffff,
+24,Arrozales,3,0,#e88573,
+25,Marismas,10,0,#8ca3ed,

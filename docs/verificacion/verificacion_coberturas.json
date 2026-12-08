@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-08",
+  "syntax_all_code_cells": "ok",
+  "ab_notebooks_modified": false,
+  "cases": [
+    {
+      "dataset_id": "hnd_mapa_forestal_2024",
+      "roi_id": "rio_platano_amortiguamiento",
+      "coverage": {
+        "roi": {
+          "cells": 2193573,
+          "source_valid_cells": 2193573,
+          "coverage_pct": 100.0,
+          "mapped_pct": 100.0
+        },
+        "context": {
+          "cells": 4120909,
+          "source_valid_cells": 4120909,
+          "coverage_pct": 100.0,
+          "mapped_pct": 100.0
+        }
+      },
+      "roi_area_ha": 197421.57,
+      "area_closure": "ok",
+      "output_hashes": "ok",
+      "independent_01_block": "ok",
+      "class_counts_equal_to_reference": "ok",
+      "local_roi_selection_without_network": "ok"
+    },
+    {
+      "dataset_id": "pan_cobertura_uso_2021",
+      "roi_id": "panama_subcuencas",
+      "coverage": {
+        "roi": {
+          "cells": 470367,
+          "source_valid_cells": 470367,
+          "coverage_pct": 100.0,
+          "mapped_pct": 100.0
+        },
+        "context": {
+          "cells": 1200392,
+          "source_valid_cells": 1200392,
+          "coverage_pct": 100.0,
+          "mapped_pct": 100.0
+        }
+      },
+      "roi_area_ha": 42333.03,
+      "area_closure": "ok",
+      "output_hashes": "ok",
+      "independent_01_block": "ok",
+      "class_counts_equal_to_reference": "ok",
+      "local_roi_selection_without_network": "ok"
+    },
+    {
+      "dataset_id": "trifinio_cobertura_uso_2024",
+      "roi_id": "trifinio_macizo",
+      "coverage": {
+        "roi": {
+          "cells": 319155,
+          "source_valid_cells": 319155,
+          "coverage_pct": 100.0,
+          "mapped_pct": 100.0
+        },
+        "context": {
+          "cells": 885332,
+          "source_valid_cells": 885332,
+          "coverage_pct": 100.0,
+          "mapped_pct": 100.0
+        }
+      },
+      "roi_area_ha": 28723.95,
+      "area_closure": "ok",
+      "output_hashes": "ok",
+      "independent_01_block": "ok",
+      "class_counts_equal_to_reference": "ok",
+      "local_roi_selection_without_network": "ok"
+    },
+    {
+      "dataset_id": "worldcover_2021_v200",
+      "roi_id": "cabecar_paso_puma",
+      "coverage": {
+        "roi": {
+          "cells": 639632,
+          "source_valid_cells": 639632,
+          "coverage_pct": 100.0,
+          "mapped_pct": 100.0
+        },
+        "context": {
+          "cells": 1324392,
+          "source_valid_cells": 1324392,
+          "coverage_pct": 100.0,
+          "mapped_pct": 100.0
+        }
+      },
+      "roi_area_ha": 57566.88,
+      "area_closure": "ok",
+      "output_hashes": "ok",
+      "independent_01_block": "ok",
+      "class_counts_equal_to_reference": "ok",
+      "local_roi_selection_without_network": "ok"
+    }
+  ],
+  "notebook": "01_datos_base.ipynb",
+  "scope": "Cuatro fuentes reales y bloque independiente; no ejecución completa en CDSE ni cruce con resultados B"
+}

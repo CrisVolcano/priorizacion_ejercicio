@@ -1,0 +1,192 @@
+{
+  "dataset_id": "hnd_mapa_forestal_2024",
+  "roi_id": "rio_platano_amortiguamiento",
+  "year": 2024,
+  "native_sha256": "856d3004d6e862e5e1a835c8469bc695cbefb769900a2478817b9c0a3ee37154",
+  "legend": "config/coberturas/hnd_mapa_forestal_2024.csv",
+  "legend_sha256": "afd461b1f9f5e2e51a14e17f44e0b7cf3a31aa9e56bcafdc999bb6e55105a91d",
+  "coverage": {
+    "roi": {
+      "cells": 2193573,
+      "source_valid_cells": 2193573,
+      "coverage_pct": 100.0,
+      "mapped_pct": 100.0
+    },
+    "context": {
+      "cells": 4120909,
+      "source_valid_cells": 4120909,
+      "coverage_pct": 100.0,
+      "mapped_pct": 100.0
+    }
+  },
+  "roi_area_ha": 197421.57,
+  "grid": {
+    "crs": "EPSG:32616",
+    "transform": [
+      30.0,
+      0.0,
+      655530.0,
+      0.0,
+      -30.0,
+      1759590.0
+    ],
+    "shape": [
+      3584,
+      2256
+    ]
+  },
+  "areas_source": [
+    {
+      "code": "1",
+      "label": "Bosque Latifoliado Siempre Verde",
+      "cells": "1034043",
+      "area_ha": "93063.87",
+      "pct_roi": "47.13966665344623",
+      "source_nodata": "False"
+    },
+    {
+      "code": "2",
+      "label": "Bosque De Conifera",
+      "cells": "42448",
+      "area_ha": "3820.3199999999997",
+      "pct_roi": "1.9351076987180276",
+      "source_nodata": "False"
+    },
+    {
+      "code": "3",
+      "label": "Bosque Mixto",
+      "cells": "6337",
+      "area_ha": "570.3299999999999",
+      "pct_roi": "0.28888940554975834",
+      "source_nodata": "False"
+    },
+    {
+      "code": "4",
+      "label": "Bosque Latifoliado Deciduo",
+      "cells": "190",
+      "area_ha": "17.099999999999998",
+      "pct_roi": "0.008661667516877716",
+      "source_nodata": "False"
+    },
+    {
+      "code": "6",
+      "label": "Cultivos De Ciclo Corto",
+      "cells": "6472",
+      "area_ha": "582.48",
+      "pct_roi": "0.2950437482591188",
+      "source_nodata": "False"
+    },
+    {
+      "code": "7",
+      "label": "Musaceas",
+      "cells": "2",
+      "area_ha": "0.18",
+      "pct_roi": "9.117544754608122e-05",
+      "source_nodata": "False"
+    },
+    {
+      "code": "9",
+      "label": "Café",
+      "cells": "1",
+      "area_ha": "0.09",
+      "pct_roi": "4.558772377304061e-05",
+      "source_nodata": "False"
+    },
+    {
+      "code": "11",
+      "label": "Frutales",
+      "cells": "4",
+      "area_ha": "0.36",
+      "pct_roi": "0.00018235089509216243",
+      "source_nodata": "False"
+    },
+    {
+      "code": "12",
+      "label": "Palma Africana",
+      "cells": "778",
+      "area_ha": "70.02",
+      "pct_roi": "0.03546724909542559",
+      "source_nodata": "False"
+    },
+    {
+      "code": "13",
+      "label": "Vegetación Arbustiva/Matorral",
+      "cells": "540437",
+      "area_ha": "48639.33",
+      "pct_roi": "24.637292672730744",
+      "source_nodata": "False"
+    },
+    {
+      "code": "14",
+      "label": "Pastizales",
+      "cells": "550001",
+      "area_ha": "49500.09",
+      "pct_roi": "25.073293662896106",
+      "source_nodata": "False"
+    },
+    {
+      "code": "15",
+      "label": "Sabana De Bosque de Pino",
+      "cells": "2",
+      "area_ha": "0.18",
+      "pct_roi": "9.117544754608122e-05",
+      "source_nodata": "False"
+    },
+    {
+      "code": "16",
+      "label": "Humedales Con Vegetación",
+      "cells": "1228",
+      "area_ha": "110.52",
+      "pct_roi": "0.055981724793293865",
+      "source_nodata": "False"
+    },
+    {
+      "code": "17",
+      "label": "Cuerpos De Agua",
+      "cells": "4931",
+      "area_ha": "443.78999999999996",
+      "pct_roi": "0.22479306592486323",
+      "source_nodata": "False"
+    },
+    {
+      "code": "19",
+      "label": "Asentamiento",
+      "cells": "236",
+      "area_ha": "21.24",
+      "pct_roi": "0.010758702810437584",
+      "source_nodata": "False"
+    },
+    {
+      "code": "20",
+      "label": "Suelo",
+      "cells": "4839",
+      "area_ha": "435.51",
+      "pct_roi": "0.2205989953377435",
+      "source_nodata": "False"
+    },
+    {
+      "code": "21",
+      "label": "Playa",
+      "cells": "270",
+      "area_ha": "24.3",
+      "pct_roi": "0.012308685418720964",
+      "source_nodata": "False"
+    },
+    {
+      "code": "23",
+      "label": "Bancos De Arena",
+      "cells": "1292",
+      "area_ha": "116.28",
+      "pct_roi": "0.05889933911476846",
+      "source_nodata": "False"
+    },
+    {
+      "code": "24",
+      "label": "Arrozales",
+      "cells": "62",
+      "area_ha": "5.58",
+      "pct_roi": "0.0028264388739285174",
+      "source_nodata": "False"
+    }
+  ]
+}

@@ -7,5 +7,7 @@ pandas
 scipy
 matplotlib
 folium
+ipywidgets
+ipyleaflet
 pyyaml
 requests

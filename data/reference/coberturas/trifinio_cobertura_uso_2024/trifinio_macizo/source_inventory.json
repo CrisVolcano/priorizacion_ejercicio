@@ -1,0 +1,47 @@
+{
+  "dataset_id": "trifinio_cobertura_uso_2024",
+  "name": "Trifinio · Uso y cobertura de la tierra 2024",
+  "year": 2024,
+  "country_codes": [
+    "GTM",
+    "HND",
+    "SLV"
+  ],
+  "scope": "regional",
+  "relative_input": "mapa_uso_cobertura_2024/mapa_uso_cobertura_trifinio_2024_r.tif",
+  "legend": "config/coberturas/trifinio_cobertura_uso_2024.csv",
+  "roi_id": "trifinio_macizo",
+  "roi_path": "data/roi/GTM/trifinio_macizo_validado.gpkg",
+  "provider": "CATIE / Comisión Trinacional del Plan Trifinio / proyecto BLF, según metadatos entregados",
+  "license": "Creative Commons Attribution 4.0, según metadatos .qmd",
+  "source_sha256": "ab8ce9f7f480d76fcb7296c53e0aca5577d828a92b2cda9e68b37ba79f504acd",
+  "bytes": 535622811,
+  "crs": "EPSG:32616",
+  "shape": [
+    10791,
+    12406
+  ],
+  "resolution": [
+    9.999705811704013,
+    10.00015543508478
+  ],
+  "bounds": [
+    191231.7632,
+    1561888.3189,
+    315288.1135,
+    1669799.9962
+  ],
+  "bounds_wgs84": [
+    -89.87216073263998,
+    14.111056591464045,
+    -88.7111220845591,
+    15.097213408533703
+  ],
+  "nodata": 1000000000.0,
+  "dtype": "float32",
+  "blocks": [
+    1,
+    12406
+  ],
+  "note": "Grilla nueva de preparación; no se atribuye a una ejecución CDSE histórica"
+}

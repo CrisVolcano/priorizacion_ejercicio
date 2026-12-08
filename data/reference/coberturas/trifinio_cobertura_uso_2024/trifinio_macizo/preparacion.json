@@ -1,0 +1,104 @@
+{
+  "dataset_id": "trifinio_cobertura_uso_2024",
+  "roi_id": "trifinio_macizo",
+  "year": 2024,
+  "native_sha256": "22e43a9321b5744c29d8232b7e676435b48f0cd4df032f8cf3500401c378afc3",
+  "legend": "config/coberturas/trifinio_cobertura_uso_2024.csv",
+  "legend_sha256": "aed0282907e62237d9ba3bee9a140aed7d5648b7fb151d5ae32c318d04ece5a3",
+  "coverage": {
+    "roi": {
+      "cells": 319155,
+      "source_valid_cells": 319155,
+      "coverage_pct": 100.0,
+      "mapped_pct": 100.0
+    },
+    "context": {
+      "cells": 885332,
+      "source_valid_cells": 885332,
+      "coverage_pct": 100.0,
+      "mapped_pct": 100.0
+    }
+  },
+  "roi_area_ha": 28723.95,
+  "grid": {
+    "crs": "EPSG:32616",
+    "transform": [
+      30.0,
+      0.0,
+      230100.0,
+      0.0,
+      -30.0,
+      1614540.0
+    ],
+    "shape": [
+      1140,
+      1078
+    ]
+  },
+  "areas_source": [
+    {
+      "code": "1",
+      "label": "Bosque latifoliado",
+      "cells": "143700",
+      "area_ha": "12933.0",
+      "pct_roi": "45.025144522254074",
+      "source_nodata": "False"
+    },
+    {
+      "code": "2",
+      "label": "Bosque de coníferas",
+      "cells": "29793",
+      "area_ha": "2681.37",
+      "pct_roi": "9.334962635709921",
+      "source_nodata": "False"
+    },
+    {
+      "code": "3",
+      "label": "Bosque seco",
+      "cells": "1535",
+      "area_ha": "138.15",
+      "pct_roi": "0.48095752847362566",
+      "source_nodata": "False"
+    },
+    {
+      "code": "4",
+      "label": "Pasturas",
+      "cells": "48443",
+      "area_ha": "4359.87",
+      "pct_roi": "15.178518274819446",
+      "source_nodata": "False"
+    },
+    {
+      "code": "5",
+      "label": "Matorral",
+      "cells": "2035",
+      "area_ha": "183.15",
+      "pct_roi": "0.6376212185301813",
+      "source_nodata": "False"
+    },
+    {
+      "code": "6",
+      "label": "Cultivos anuales",
+      "cells": "3989",
+      "area_ha": "359.01",
+      "pct_roi": "1.2498629192712005",
+      "source_nodata": "False"
+    },
+    {
+      "code": "7",
+      "label": "Cultivos permanentes / Café",
+      "cells": "88916",
+      "area_ha": "8002.44",
+      "pct_roi": "27.859817330137393",
+      "source_nodata": "False"
+    },
+    {
+      "code": "9",
+      "label": "Suelo desnudo / impermeable",
+      "cells": "744",
+      "area_ha": "66.96",
+      "pct_roi": "0.2331155708041547",
+      "source_nodata": "False"
+    }
+  ]
+}

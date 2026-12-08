@@ -1,0 +1,45 @@
+{
+  "dataset_id": "pan_cobertura_uso_2021",
+  "name": "Panamá · Cobertura boscosa y uso del suelo 2021 · 1:25 000",
+  "year": 2021,
+  "country_codes": [
+    "PAN"
+  ],
+  "scope": "nacional",
+  "relative_input": "CoberturaBocosaUsoSuelo_2021_25k_TIF (1)/CoberturaBocosaUsoSuelo_2021_25k.tif",
+  "legend": "config/coberturas/pan_cobertura_uso_2021.csv",
+  "roi_id": "panama_subcuencas",
+  "roi_path": "data/roi/PAN/Panama_subcuencas_clip.gpkg",
+  "provider": "Por confirmar en documentación institucional; archivo proporcionado por el usuario",
+  "license": "No indicada en el XML entregado; verificar antes de redistribución pública",
+  "source_sha256": "0bd270f446ed0e3556194cec2301419384accfc90fe9f6d62f3a4e16c8f626a8",
+  "bytes": 59757998,
+  "crs": "EPSG:32617",
+  "shape": [
+    27051,
+    64969
+  ],
+  "resolution": [
+    10.0,
+    10.0
+  ],
+  "bounds": [
+    273978.5979000004,
+    796245.6926000006,
+    923668.5979000004,
+    1066755.6926000006
+  ],
+  "bounds_wgs84": [
+    -83.05970032302274,
+    7.18744104790367,
+    -77.14132971150194,
+    9.65034946442941
+  ],
+  "nodata": 255.0,
+  "dtype": "uint8",
+  "blocks": [
+    128,
+    128
+  ],
+  "note": "Grilla nueva de preparación; no se atribuye a una ejecución CDSE histórica"
+}

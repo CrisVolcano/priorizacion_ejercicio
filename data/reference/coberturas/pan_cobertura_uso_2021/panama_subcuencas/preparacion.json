@@ -1,0 +1,152 @@
+{
+  "dataset_id": "pan_cobertura_uso_2021",
+  "roi_id": "panama_subcuencas",
+  "year": 2021,
+  "native_sha256": "95a68c20d5aecccb86e9f658db491c6868f34cd8d7a358cee4be7d89a3f0da03",
+  "legend": "config/coberturas/pan_cobertura_uso_2021.csv",
+  "legend_sha256": "117a916142365311011726ffed947a276861950aa0097e9e130f0989b4e3d0c6",
+  "coverage": {
+    "roi": {
+      "cells": 470367,
+      "source_valid_cells": 470367,
+      "coverage_pct": 100.0,
+      "mapped_pct": 100.0
+    },
+    "context": {
+      "cells": 1200392,
+      "source_valid_cells": 1200392,
+      "coverage_pct": 100.0,
+      "mapped_pct": 100.0
+    }
+  },
+  "roi_area_ha": 42333.03,
+  "grid": {
+    "crs": "EPSG:32617",
+    "transform": [
+      30.0,
+      0.0,
+      629820.0,
+      0.0,
+      -30.0,
+      1051110.0
+    ],
+    "shape": [
+      1391,
+      1280
+    ]
+  },
+  "areas_source": [
+    {
+      "code": "1",
+      "label": "Bosque latifoliado mixto maduro",
+      "cells": "33946",
+      "area_ha": "3055.14",
+      "pct_roi": "7.21691785350588",
+      "source_nodata": "False"
+    },
+    {
+      "code": "2",
+      "label": "Bosque latifoliado mixto secundario",
+      "cells": "232750",
+      "area_ha": "20947.5",
+      "pct_roi": "49.482638025201595",
+      "source_nodata": "False"
+    },
+    {
+      "code": "8",
+      "label": "Bosque plantado de latifoliadas",
+      "cells": "26001",
+      "area_ha": "2340.0899999999997",
+      "pct_roi": "5.527811262269674",
+      "source_nodata": "False"
+    },
+    {
+      "code": "9",
+      "label": "Rastrojo y vegetación arbustiva",
+      "cells": "5688",
+      "area_ha": "511.91999999999996",
+      "pct_roi": "1.2092685073570213",
+      "source_nodata": "False"
+    },
+    {
+      "code": "10",
+      "label": "Vegetación herbácea",
+      "cells": "17904",
+      "area_ha": "1611.36",
+      "pct_roi": "3.8063894788537462",
+      "source_nodata": "False"
+    },
+    {
+      "code": "11",
+      "label": "Vegetación baja inundable",
+      "cells": "273",
+      "area_ha": "24.57",
+      "pct_roi": "0.0580397859543718",
+      "source_nodata": "False"
+    },
+    {
+      "code": "12",
+      "label": "Afloramiento rocoso y tierra desnuda",
+      "cells": "118",
+      "area_ha": "10.62",
+      "pct_roi": "0.02508679392899587",
+      "source_nodata": "False"
+    },
+    {
+      "code": "14",
+      "label": "Café",
+      "cells": "390",
+      "area_ha": "35.1",
+      "pct_roi": "0.08291397993481686",
+      "source_nodata": "False"
+    },
+    {
+      "code": "24",
+      "label": "Otro cultivo anual",
+      "cells": "70",
+      "area_ha": "6.3",
+      "pct_roi": "0.014881996398556871",
+      "source_nodata": "False"
+    },
+    {
+      "code": "26",
+      "label": "Pasto",
+      "cells": "121717",
+      "area_ha": "10954.529999999999",
+      "pct_roi": "25.877027937759237",
+      "source_nodata": "False"
+    },
+    {
+      "code": "27",
+      "label": "Superficie de agua",
+      "cells": "4668",
+      "area_ha": "420.12",
+      "pct_roi": "0.9924165598351925",
+      "source_nodata": "False"
+    },
+    {
+      "code": "28",
+      "label": "Área poblada",
+      "cells": "22413",
+      "area_ha": "2017.1699999999998",
+      "pct_roi": "4.76500264686936",
+      "source_nodata": "False"
+    },
+    {
+      "code": "29",
+      "label": "Infraestructura",
+      "cells": "2734",
+      "area_ha": "246.06",
+      "pct_roi": "0.5812482593379212",
+      "source_nodata": "False"
+    },
+    {
+      "code": "30",
+      "label": "Explotación minera",
+      "cells": "1695",
+      "area_ha": "152.54999999999998",
+      "pct_roi": "0.3603569127936271",
+      "source_nodata": "False"
+    }
+  ]
+}

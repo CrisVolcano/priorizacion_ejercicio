@@ -1,0 +1,11 @@
+{
+  "source": "data/roi/GTM/trifinio_macizo.gpkg",
+  "source_sha256": "4f6d6e45afbff8719bbc46736a11614aeba36088877eb04a3f7957033a7640ea",
+  "output": "data/roi/GTM/trifinio_macizo_validado.gpkg",
+  "original_records": 4,
+  "empty_records_removed": 3,
+  "usable_records": 1,
+  "area_before_ha": 28724.8692945874,
+  "area_after_ha": 28724.8692945874,
+  "original_preserved": true
+}

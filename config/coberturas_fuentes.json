@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "purpose": "Fuentes propias para interpretación; no reemplazan bosque 2020 ni modifican A/B",
+  "sources": [
+    {
+      "dataset_id": "hnd_mapa_forestal_2024",
+      "name": "Honduras · Mapa Forestal 2024",
+      "year": 2024,
+      "country_codes": [
+        "HND"
+      ],
+      "scope": "nacional",
+      "relative_input": "MapaForestal_2024/MapaForestal_2024.tif",
+      "legend": "config/coberturas/hnd_mapa_forestal_2024.csv",
+      "roi_id": "rio_platano_amortiguamiento",
+      "roi_path": "data/roi/HND/rio_platano_amortiguamiento.gpkg",
+      "provider": "Atribución ICF/SIGMOF indicada en contexto; metadatos oficiales pendientes de completar",
+      "license": "Por verificar; no presumir permiso de redistribución pública",
+      "acquisition": "archivo"
+    },
+    {
+      "dataset_id": "pan_cobertura_uso_2021",
+      "name": "Panamá · Cobertura boscosa y uso del suelo 2021 · 1:25 000",
+      "year": 2021,
+      "country_codes": [
+        "PAN"
+      ],
+      "scope": "nacional",
+      "relative_input": "CoberturaBocosaUsoSuelo_2021_25k_TIF (1)/CoberturaBocosaUsoSuelo_2021_25k.tif",
+      "legend": "config/coberturas/pan_cobertura_uso_2021.csv",
+      "roi_id": "panama_subcuencas",
+      "roi_path": "data/roi/PAN/Panama_subcuencas_clip.gpkg",
+      "provider": "Por confirmar en documentación institucional; archivo proporcionado por el usuario",
+      "license": "No indicada en el XML entregado; verificar antes de redistribución pública",
+      "acquisition": "archivo"
+    },
+    {
+      "dataset_id": "trifinio_cobertura_uso_2024",
+      "name": "Trifinio · Uso y cobertura de la tierra 2024",
+      "year": 2024,
+      "country_codes": [
+        "GTM",
+        "HND",
+        "SLV"
+      ],
+      "scope": "regional",
+      "relative_input": "mapa_uso_cobertura_2024/mapa_uso_cobertura_trifinio_2024_r.tif",
+      "legend": "config/coberturas/trifinio_cobertura_uso_2024.csv",
+      "roi_id": "trifinio_macizo",
+      "roi_path": "data/roi/GTM/trifinio_macizo_validado.gpkg",
+      "provider": "CATIE / Comisión Trinacional del Plan Trifinio / proyecto BLF, según metadatos entregados",
+      "license": "Creative Commons Attribution 4.0, según metadatos .qmd",
+      "acquisition": "archivo"
+    },
+    {
+      "dataset_id": "worldcover_2021_v200",
+      "name": "Costa Rica · ESA WorldCover 2021 v200",
+      "year": 2021,
+      "country_codes": [
+        "CRI"
+      ],
+      "scope": "global",
+      "acquisition": "worldcover_s3",
+      "legend": "config/coberturas/worldcover_2021_v200.csv",
+      "roi_id": "cabecar_paso_puma",
+      "roi_path": "data/roi/CRI/Cabecar_Paso_puma.gpkg",
+      "provider": "ESA WorldCover consortium",
+      "version": "v200",
+      "license": "CC BY 4.0",
+      "doi": "10.5281/zenodo.7254221",
+      "source_url": "https://esa-worldcover.org/en/data-access"
+    }
+  ]
+}

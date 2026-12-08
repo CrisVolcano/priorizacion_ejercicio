@@ -1,0 +1,96 @@
+{
+  "dataset_id": "worldcover_2021_v200",
+  "roi_id": "cabecar_paso_puma",
+  "year": 2021,
+  "native_sha256": "61879e27bb2308418a074d0fcd8fd46ca615d3b138e13db892e1283023def8bb",
+  "legend": "config/coberturas/worldcover_2021_v200.csv",
+  "legend_sha256": "6fa1e7fb6cfaec1464fabeb01aa28f0040d3dc8cf7e7dc6f0a63d0d1fe285837",
+  "coverage": {
+    "roi": {
+      "cells": 639632,
+      "source_valid_cells": 639632,
+      "coverage_pct": 100.0,
+      "mapped_pct": 100.0
+    },
+    "context": {
+      "cells": 1324392,
+      "source_valid_cells": 1324392,
+      "coverage_pct": 100.0,
+      "mapped_pct": 100.0
+    }
+  },
+  "roi_area_ha": 57566.88,
+  "grid": {
+    "crs": "EPSG:32617",
+    "transform": [
+      30.0,
+      0.0,
+      252450.0,
+      0.0,
+      -30.0,
+      1078830.0
+    ],
+    "shape": [
+      1346,
+      1435
+    ]
+  },
+  "areas_source": [
+    {
+      "code": "10",
+      "label": "Cobertura arbórea",
+      "cells": "632016",
+      "area_ha": "56881.439999999995",
+      "pct_roi": "98.80931535632989",
+      "source_nodata": "False"
+    },
+    {
+      "code": "30",
+      "label": "Pastizal / cobertura herbácea",
+      "cells": "6296",
+      "area_ha": "566.64",
+      "pct_roi": "0.9843159816894714",
+      "source_nodata": "False"
+    },
+    {
+      "code": "40",
+      "label": "Cultivos",
+      "cells": "147",
+      "area_ha": "13.229999999999999",
+      "pct_roi": "0.022981964629662056",
+      "source_nodata": "False"
+    },
+    {
+      "code": "50",
+      "label": "Superficie construida",
+      "cells": "76",
+      "area_ha": "6.84",
+      "pct_roi": "0.011881832053430722",
+      "source_nodata": "False"
+    },
+    {
+      "code": "60",
+      "label": "Suelo desnudo / vegetación escasa",
+      "cells": "28",
+      "area_ha": "2.52",
+      "pct_roi": "0.0043775170723165824",
+      "source_nodata": "False"
+    },
+    {
+      "code": "80",
+      "label": "Agua permanente",
+      "cells": "1049",
+      "area_ha": "94.41",
+      "pct_roi": "0.16400055031643196",
+      "source_nodata": "False"
+    },
+    {
+      "code": "90",
+      "label": "Humedal herbáceo",
+      "cells": "20",
+      "area_ha": "1.7999999999999998",
+      "pct_roi": "0.0031267979087975586",
+      "source_nodata": "False"
+    }
+  ]
+}

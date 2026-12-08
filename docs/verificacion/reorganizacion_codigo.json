@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-08",
+  "notebooks": {
+    "01_datos_base.ipynb": {
+      "source": "01_datos_base_v11.ipynb",
+      "code_sha256": "812c3de8188c4afb5042ee49dbf6db061154e928aa405272dae038dd609a36d1",
+      "code_cells": 48,
+      "code_unchanged": true
+    },
+    "02A_dinamica_forestal_y_usos.ipynb": {
+      "source": "02A_dinamica_forestal_v02.ipynb",
+      "code_sha256": "4a4aed2d35b2d7a6c36d523fda174ddf766ea0a0f0ed3137d7e2b341dba11ecf",
+      "code_cells": 13,
+      "code_unchanged": true
+    },
+    "02B_relieve_y_vegetacion.ipynb": {
+      "source": "02B_caracterizacion_topovegetal_v02.ipynb",
+      "code_sha256": "53b7684fe3ca4b50d399520d58c65688b7abcc6d74ebba76245c50820d1e540d",
+      "code_cells": 12,
+      "code_unchanged": true
+    },
+    "02C_caracterizacion_hidrografica.ipynb": {
+      "source": "02C_caracterizacion_hidrografica_v01.ipynb",
+      "code_sha256": "3102d9baff88ddc2d888805180ea3736b3f4f9a8557ccad6fb46604363506942",
+      "code_cells": 14,
+      "code_unchanged": true
+    },
+    "02D_estructura_y_conectividad_forestal.ipynb": {
+      "source": "02D_estructura_conectividad_forestal_v02.ipynb",
+      "code_sha256": "e39265593bffa90621aa94f155100b8de21d67942ef4eedb50a37433fd262f36",
+      "code_cells": 17,
+      "code_unchanged": true
+    },
+    "03A_priorizacion_multicriterio.ipynb": {
+      "source": "03A_modelacion_multicriterio_v01.ipynb",
+      "code_sha256": "4d6acfe6c802006c68decf424a540419876b00a7fccd6f7f0ba64a504f03fa16",
+      "code_cells": 8,
+      "code_unchanged": true
+    },
+    "03B_interpretacion_territorial.ipynb": {
+      "source": "03B_visualizacion_interpretacion_territorial_v03.ipynb",
+      "code_sha256": "5e3644dbd1b5da33adb6c4fe2dfc725e094b416a0969b4c8370dd93396f780bf",
+      "code_cells": 10,
+      "code_unchanged": true
+    },
+    "03C_sensibilidad_opcional.ipynb": {
+      "source": "03C_Opcional_analisis_sensibilidad_v01.ipynb",
+      "code_sha256": "43023a4778a735bdd8c5af182a8317449cfe34c97fad187de281ff53dfa5ffb8",
+      "code_cells": 6,
+      "code_unchanged": true
+    }
+  },
+  "backup": "outputs/backups/proyecto_antes_reorganizacion_2026-12-08.zip"
+}
