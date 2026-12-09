@@ -65,6 +65,11 @@ ocho notebooks, módulos, catálogos, ROI, recortes y recursos visuales a CDSE.
 
 ## Inicio y reproducción
 
+Cada notebook comienza con una celda para elegir **COLAB** o **CDSE** y la
+`CARPETA_TRABAJO`. Use la misma carpeta del curso en todos los códigos. En Colab,
+la celda conecta Drive antes de escribir resultados; en CDSE, indique la ruta
+de su almacenamiento persistente.
+
 Instale `requirements.txt` en CDSE JupyterLab, Google Colab o un entorno local
 compatible. QGIS sirve como apoyo de inspección. `config/roi_catalog.csv` registra
 las geometrías disponibles; selección de archivo propio y dibujo se mantienen

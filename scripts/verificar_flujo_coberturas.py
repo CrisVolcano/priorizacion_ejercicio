@@ -75,9 +75,11 @@ def fixture(project):
 
 
 def execute(name,project,*,only_ids=None,cover_flag=None,models=None):
-    nb=json.loads((ROOT/"notebooks"/name).read_text());ns={}
+    nb=json.loads((ROOT/"notebooks"/name).read_text());ns={"RAIZ_PROYECTO": Path(project).resolve()}
     for c in nb["cells"]:
-        if c["cell_type"]!="code" or (only_ids is not None and c["id"] not in only_ids):continue
+        # La conexión se verifica por separado, con montajes simulados. El control
+        # numérico utiliza un proyecto explícito y no interactúa con almacenamiento.
+        if c["cell_type"]!="code" or c["id"]=="entorno-inicial" or (only_ids is not None and c["id"] not in only_ids):continue
         source="".join(c["source"])
         source=source.replace("PROYECTO = None",f"PROYECTO = {str(project)!r}")
         source=source.replace("PROYECTO_USOS = None",f"PROYECTO_USOS = {str(project)!r}")
@@ -167,7 +169,7 @@ def main():
         html=(current["out"]/"B/05_explorador.html").read_text()
         assert "Usos en prioridad B" in html
         report["optional_html_layer"]="ok"
-        setup_ids={current_cell["id"] for current_cell in json.loads((ROOT/"notebooks/03B_interpretacion_territorial.ipynb").read_text())["cells"][:5] if current_cell["cell_type"]=="code"}
+        setup_ids={"d0569c6a","e39cfbc8"}
         disabled=execute("03B_interpretacion_territorial.ipynb",project,only_ids=setup_ids,cover_flag=False)
         assert disabled["cov03"] is None
         only_a=execute("03B_interpretacion_territorial.ipynb",project,only_ids=setup_ids,models=("A",))

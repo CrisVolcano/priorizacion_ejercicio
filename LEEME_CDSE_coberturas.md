@@ -1,5 +1,9 @@
 # Coberturas listas para CDSE
 
+En cada notebook, ejecute primero la celda 0: seleccione **COLAB** o **CDSE**
+y escriba la carpeta del curso en `CARPETA_TRABAJO`. En Colab se conecta Drive;
+en CDSE utilice su ruta persistente. Use la misma carpeta en todos los códigos.
+
 Extraiga este paquete en una carpeta de trabajo de su almacenamiento persistente,
 conservando juntas las carpetas `notebooks`, `src`, `config`, `data` y `docs`.
 

@@ -28,7 +28,7 @@ def build_package(records):
     paths=[ROOT/p for p in ["README.md","LEEME_CDSE_coberturas.md","requirements.txt","requirements-dev.txt",".gitignore"]]
     registry=json.loads((ROOT/"config/notebooks.json").read_text())["notebooks"]
     paths += [ROOT/r["file"] for r in registry]
-    for folder in ["src","scripts","config","docs","assets","tests","data/roi","data/reference",".github"]:
+    for folder in ["src","scripts","config","docs","assets","tests","utilidades","data/roi","data/reference",".github"]:
         paths += [p for p in (ROOT/folder).rglob("*") if p.is_file()
                   and "__pycache__" not in p.parts and ".ipynb_checkpoints" not in p.parts]
     for row in records:

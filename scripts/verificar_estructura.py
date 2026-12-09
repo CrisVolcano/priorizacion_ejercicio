@@ -24,6 +24,8 @@ def check(root,verify_migration=False):
     if len(registry)!=8 or actual!=expected:
         raise ValueError(f"Notebooks inesperados o ausentes: {actual ^ expected}")
     migration=json.loads((root/"docs/verificacion/reorganizacion_codigo.json").read_text()) if verify_migration else None
+    adaptation_path=root/"docs/verificacion/adaptacion_entornos_codigo.json"
+    adaptation=json.loads(adaptation_path.read_text()) if verify_migration and adaptation_path.exists() else None
     try:import nbformat
     except ImportError:nbformat=None
     for row in registry:
@@ -40,8 +42,19 @@ def check(root,verify_migration=False):
         if nbformat:nbformat.validate(nbformat.from_dict(nb))
         if migration:
             before=migration["notebooks"][path.name]["code_sha256"]
-            if hashlib.sha256(json.dumps(code,sort_keys=True).encode()).hexdigest()!=before:
-                raise ValueError(f"Cambió código durante la reorganización: {path.name}")
+            current=hashlib.sha256(json.dumps(code,sort_keys=True).encode()).hexdigest()
+            if current!=before:
+                entry=adaptation["notebooks"][path.name] if adaptation else None
+                if not entry or entry["before_code_sha256"]!=before or entry["after_code_sha256"]!=current:
+                    raise ValueError(f"Cambió código sin trazabilidad: {path.name}")
+                original=code.copy()
+                for cid in entry["added_code_cells"]:original.pop(cid)
+                for cid,change in entry["changed_cells"].items():
+                    if hashlib.sha256(original[cid].encode()).hexdigest()!=change["after_sha256"]:
+                        raise ValueError(f"Celda de entorno no coincide: {path.name}/{cid}")
+                    original[cid]=change["before"]
+                if hashlib.sha256(json.dumps(original,sort_keys=True).encode()).hexdigest()!=before:
+                    raise ValueError(f"No se conserva la referencia anterior: {path.name}")
     with (root/"config/roi_catalog.csv").open() as f:
         rois=list(csv.DictReader(f))
     if len({r['roi_id'] for r in rois})!=len(rois):raise ValueError("ROI duplicados")
@@ -71,7 +84,7 @@ def check(root,verify_migration=False):
     if "workspace_restauracion/" not in (root/".gitignore").read_text():raise ValueError("Workspace de ejecución sin excluir de Git")
     return dict(notebooks=len(registry),roi=len(rois),cover_sources=len(covers),
                 notebook_outputs="limpios",local_links="ok",reference_hashes="ok",
-                migration_code="idéntico" if verify_migration else "no solicitado")
+                migration_code=("referencia original preservada; adaptación de entornos trazada" if adaptation else "idéntico") if verify_migration else "no solicitado")
 
 
 def main():

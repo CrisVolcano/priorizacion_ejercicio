@@ -1,0 +1,20 @@
+{
+  "fecha": "2026-12-09",
+  "pdf": "guia_estudio_indicadores_priorizacion.pdf",
+  "paginas": 21,
+  "bytes": 274743,
+  "sha256": "566f8a3835182214dc8b6fdce60771215cdb11f9ea2494e92ff8fed5d66e54fd",
+  "fuentes_notebooks_sha256": {
+    "01_datos_base.ipynb": "9b28d455b61297f391920275858514c4ee63d9be2a70203b041fb5b3debd9076",
+    "02A_dinamica_forestal_y_usos.ipynb": "574c6ce1d822c16000a88fda5d3f339de8f34b234e494e1beddc36258e72e0e2",
+    "02B_relieve_y_vegetacion.ipynb": "fb4ff288f38da04040963d706bc2ef172c63b5c31faf20799cae3590b6fdc53f",
+    "02C_caracterizacion_hidrografica.ipynb": "9e1e5303852dbeb2271c5ef92a63a7c8d263ea37f4ea159ef08ffc27dc3cacfe",
+    "02D_estructura_y_conectividad_forestal.ipynb": "effbebcbb54d87fe14082edcebb470ec024202b0f22b1f2a6d2daeb50879c93d",
+    "03A_priorizacion_multicriterio.ipynb": "9740a419551e44bf88db5f4d5fa35c14361b5dcf758363395763c7d2d66d27a2",
+    "03B_interpretacion_territorial.ipynb": "5c1d1aca17e1b909ce13f8d4619663d6e13063a4658852de73999e4d320d44c0",
+    "03C_sensibilidad_opcional.ipynb": "3309f841a52f76b197eb8929c2cd0164fb88424f62c7f6df03e1209364869e4e"
+  },
+  "revision_visual": "21 páginas inspeccionadas en hojas de revisión; páginas 6, 8, 13, 16, 17, 19 y 21 ampliadas; corregido solapamiento en figura de parches; últimas páginas modificadas 13 y 19 reinspeccionadas",
+  "controles": "Sin desbordes de LaTeX, 21 páginas con contenido; fórmulas y ejemplos contrastados con el código; P10 y sumas A/B calculados independientemente",
+  "alcance": "Guía pedagógica; ejemplos hipotéticos; sin modificaciones de modelos"
+}

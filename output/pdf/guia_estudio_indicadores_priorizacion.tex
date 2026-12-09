@@ -1,0 +1,678 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=19mm,top=22mm,bottom=20mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{Lato}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb,graphicx,xcolor,booktabs,tabularx,array,enumitem,parskip,tcolorbox,fancyhdr,hyperref}
+\graphicspath{{output/pdf/figuras/}{figuras/}}
+\definecolor{verde}{HTML}{315E49}
+\definecolor{azul}{HTML}{2E637E}
+\definecolor{tinta}{HTML}{243B36}
+\definecolor{suave}{HTML}{F1F5F2}
+\definecolor{arena}{HTML}{F7F2E8}
+\hypersetup{colorlinks=true,linkcolor=azul,urlcolor=azul,pdftitle={Guía de estudio de indicadores de priorización espacial},pdfauthor={Material de apoyo del ejercicio de priorización},bookmarksopen=true}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{verde}GUÍA DE ESTUDIO | PRIORIZACIÓN ESPACIAL}
+\fancyfoot[L]{\small\color{gray}Material pedagógico · 9 de diciembre de 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist[itemize]{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=0pt}
+\renewcommand{\arraystretch}{1.23}
+\newcommand{\pagina}[2]{\clearpage\pdfbookmark[1]{#2}{#1}{\color{verde}\LARGE\bfseries #2\par}\vspace{3mm}}
+\newcommand{\tema}[1]{\vspace{3mm}{\color{azul}\large\bfseries #1\par}}
+\newcommand{\calc}[1]{\begin{tcolorbox}[colback=suave,colframe=verde!25,boxrule=0.4pt,arc=1mm,left=2mm,right=2mm,top=1.5mm,bottom=1.5mm]\centering\(\displaystyle #1\)\end{tcolorbox}}
+\newcommand{\ej}[1]{\textbf{Ejemplo.} #1\par}
+\newcommand{\lectura}[1]{\begin{tcolorbox}[colback=arena,colframe=white,boxrule=0pt,arc=1mm,left=3mm,right=3mm,top=1.8mm,bottom=1.8mm]\textbf{Para explicarlo en clase:} #1\end{tcolorbox}}
+\newcommand{\limite}[1]{\textbf{Al interpretar:} #1\par}
+\newcommand{\N}{\operatorname{N}}
+\newcommand{\media}{\operatorname{media}}
+\newcommand{\rango}{\operatorname{rango}}
+\newcommand{\recortar}{\operatorname{recortar}_{[0,1]}}
+\begin{document}
+\pdfbookmark[0]{Guía de estudio}{inicio}
+{\color{verde}\fontsize{28}{32}\selectfont\bfseries Entender los indicadores\par}
+{\Large de la priorización espacial\par}
+\vspace{4mm}
+\textbf{Una guía para estudiar, enseñar y conversar sobre los resultados.}
+
+Cada ficha explica qué pregunta responde el indicador, su operación algebraica,
+un ejemplo numérico y el alcance de su interpretación. Los ejemplos son
+\textbf{hipotéticos}; no son resultados medidos en Culmí ni en otro ROI.
+
+La guía corresponde a los ocho notebooks vigentes del curso, consultados el
+9 de diciembre de 2026. Se utiliza la configuración base: celdas de 30 m,
+bosque de referencia 2020, pérdida 2001-2025 y NDVI de cuatro trimestres de 2025.
+
+\tema{Cómo leer una fórmula sin ser especialista}
+\begin{itemize}
+\item $x$ es el píxel o lugar donde hacemos la pregunta.
+\item $\N(\ldots)$ significa \textit{contar los píxeles que cumplen una condición}.
+\item Una proporción divide una parte entre el total pertinente. Multiplicarla por 100 la expresa en porcentaje.
+\item Un código de clase identifica una categoría. Por ejemplo, 9 no necesariamente es mejor que 1.
+\end{itemize}
+
+\begin{tabularx}{\linewidth}{@{}Xr@{}}\toprule
+\textbf{Recorrido de estudio} & \textbf{Página}\\\midrule
+Cuadrícula, contexto y datos faltantes & 2\\
+DF01-DF07: pérdida y focos de transformación & 3-5\\
+TV01-TV04: topografía, NDVI y P10 & 6-9\\
+CH01-CH05: cauces y entorno ribereño & 10-11\\
+EP01-EP06: fragmentos y relaciones espaciales & 12-13\\
+UC01-UC02: usos, coberturas y referencias & 14\\
+Normalización, máscaras y diagnóstico & 15\\
+Modelos A y B, con ejemplos completos & 16-17\\
+Sitios, hexágonos y prioridad por uso & 18\\
+Sensibilidad y estabilidad de los resultados & 19\\
+Preguntas de repaso y respuestas & 20\\
+Índice de indicadores y lecturas & 21\\\bottomrule
+\end{tabularx}
+
+\lectura{Primero describimos el territorio. Después expresamos una preferencia para un objetivo. Finalmente interpretamos el resultado con su contexto.}
+Los parámetros son decisiones exploratorias del ejercicio. El índice representa
+prioridad biofísica relativa; su valor no es una probabilidad de éxito.
+
+\pagina{bases}{1. La base: píxeles, vecindades y porcentajes}
+\tema{Una celda es una pequeña unidad de superficie}
+Con resolución de 30 m, cada celda mide 30 m de lado. Una hectárea tiene
+10\,000 m$^2$. Por tanto:
+\calc{a=\frac{30\times30}{10\,000}=0{,}09\ \text{ha};\qquad S=n\times a}
+\ej{100 celdas representan 9 ha; 1\,000 representan 90 ha. Si cambia la resolución, también cambia el área por celda.}
+
+\tema{ROI y contexto responden a preguntas diferentes}
+El \textbf{ROI} es el área donde reportamos resultados. El \textbf{contexto}
+incluye además una franja externa de 5 km, usada para calcular relaciones
+con elementos que pueden estar fuera del ROI. No se prioriza automáticamente
+esa franja externa.
+
+Una \textbf{vecindad de 500 m} es un círculo alrededor de cada píxel.
+Se mueve por el mapa y permite preguntar qué ocurre cerca de cada lugar.
+Dos círculos vecinos comparten muchos píxeles: sus resultados no son
+observaciones independientes.
+
+\tema{El denominador cambia el significado}
+\calc{p=100\,\frac{\text{parte que interesa}}{\text{total pertinente}}}
+\ej{Hay 20 ha prioritarias de pastos. Si toda la prioridad suma 100 ha, los pastos representan el 20\% de la prioridad. Si el ROI contiene 200 ha de pastos, solo el 10\% de esos pastos es prioritario. Ambos porcentajes son correctos y responden preguntas distintas.}
+
+\tema{Cero y NoData no son equivalentes}
+\begin{itemize}
+\item \textbf{Cero:} hay información y la cantidad o condición es cero. Ejemplo: no se detectó pérdida.
+\item \textbf{NoData:} no tenemos información válida o el indicador no se define en ese lugar. No se debe convertir en cero.
+\end{itemize}
+Las máscaras indican dónde puede evaluarse cada indicador. La máscara Hansen
+distingue tierra, agua conocida y ausencia de información. Los códigos son
+propios de cada producto: un 255 no tiene necesariamente el mismo papel en todos.
+
+\lectura{Siempre pregunte: ¿qué estoy contando?, ¿sobre qué total?, ¿dentro de qué área y periodo? No sume porcentajes de ventanas superpuestas para obtener hectáreas de pérdida.}
+
+\pagina{df123}{2. DF01-DF03: cuándo, cuánto y dónde se perdió}
+\tema{DF01 | Año de pérdida detectada}
+Responde: \textbf{¿en qué año se detectó la pérdida de cobertura arbórea?}
+Hansen codifica 1 como 2001, 2 como 2002 y así sucesivamente.
+\calc{\text{año}=2000+c\quad\text{si }c>0}
+\ej{Código 23 significa 2023. Código 0 significa que no se registró pérdida en el periodo; no significa año 2000 ni ausencia de bosque.}
+La variable indica el año de una pérdida detectada a escala de píxel. Por sí
+sola no identifica la causa, el uso posterior ni confirma deforestación legal.
+
+\tema{DF02 | Superficie anual de pérdida}
+Responde: \textbf{¿cuánta superficie cartográfica perdió cobertura en cada año?}
+\calc{S_y=\N(\text{píxeles con pérdida en el año }y)\times0{,}09\ \text{ha}}
+\ej{Si 50 píxeles tienen pérdida en 2023, la superficie cartográfica es $50\times0{,}09=4{,}5$ ha.}
+Cada píxel se asigna a su año registrado. Estas hectáreas son un conteo del mapa;
+no son una estimación ajustada mediante validación de campo y error de clasificación.
+
+\tema{DF03 | Concentración histórica de pérdida}
+Responde: \textbf{¿qué proporción de la tierra válida de mi entorno presenta pérdida acumulada?}
+Se usa una vecindad circular de 500 m y el periodo 2001-2025.
+\calc{D_{\mathrm{hist}}(x)=100\,
+\frac{\N(\text{tierra con pérdida 2001-2025 en la vecindad})}
+{\N(\text{tierra válida en la vecindad})}}
+\ej{En una vecindad hay 800 celdas terrestres válidas y 80 tienen pérdida: $100\times80/800=10\%$. Son 7,2 ha de pérdida en 72 ha de tierra válida.}
+El agua conocida queda fuera del denominador. La operación exige cobertura
+suficiente de la vecindad; el cálculo no trata los vacíos como ausencia de pérdida.
+
+\lectura{DF01 dice cuándo; DF02 cuenta hectáreas por año; DF03 describe concentración alrededor de un lugar. El 10\% de DF03 no es una tasa anual ni un porcentaje del bosque que había al inicio.}
+
+\pagina{df45}{3. DF04-DF05: actividad reciente y recurrencia}
+\tema{DF04 | Densidad reciente y comparación entre periodos}
+La densidad reciente se calcula como DF03, pero para 2021-2025. También se
+comparan dos periodos \textbf{disjuntos}: 2001-2020 (20 años) y 2021-2025
+(5 años). Para hacer comparables sus duraciones:
+\calc{I_{\mathrm{prev}}=\frac{D_{2001:2020}}{20};\qquad
+I_{\mathrm{rec}}=\frac{D_{2021:2025}}{5}}
+La unidad es \textbf{puntos porcentuales de tierra válida por año}.
+
+\ej{De las mismas 800 celdas válidas, 48 perdieron cobertura en el periodo previo y 32 en el reciente. Las densidades son 6\% y 4\%. Las intensidades medias son $6/20=0{,}30$ y $4/5=0{,}80$ puntos porcentuales por año. El periodo reciente acumula menos pérdida, pero la concentra en menos años.}
+
+La densidad histórica incluye la reciente: $D_{2001:2025}=6+4=10\%$.
+Comparar directamente esos 10\% históricos con los 4\% recientes confundiría
+periodos solapados y duraciones distintas.
+
+\tema{DF05 | Persistencia de actividad en la vecindad}
+Responde: \textbf{¿en cuántos años recientes hubo al menos 0,5 ha de pérdida cerca?}
+\calc{P=100\,\frac{\N(\text{años 2021-2025 con pérdida local}\geq0{,}5\text{ ha})}{5}}
+\begin{center}\begin{tabular}{@{}lrrrrr@{}}\toprule
+Año & 2021 & 2022 & 2023 & 2024 & 2025\\\midrule
+Píxeles con pérdida & 5 & 6 & 4 & 10 & 7\\
+Hectáreas & 0,45 & 0,54 & 0,36 & 0,90 & 0,63\\
+¿Alcanza 0,5 ha? & No & Sí & No & Sí & Sí\\\bottomrule
+\end{tabular}\end{center}
+\ej{Hay tres años activos de cinco: $P=100\times3/5=60\%$. A 30 m se necesitan al menos seis píxeles para alcanzar el umbral: cinco suman 0,45 ha y seis suman 0,54 ha.}
+
+\lectura{Persistencia significa actividad repetida en la misma vecindad. No significa que se haya perdido varias veces el mismo árbol o el mismo píxel. La intensidad media no estima la probabilidad anual de perder bosque.}
+
+\pagina{df67}{4. DF06-DF07: focos y su composición}
+\tema{DF06 | Tipología de focos potenciales}
+Responde: \textbf{¿la concentración de pérdida era alta antes, lo es ahora o en ambos periodos?}
+Se considera alta una intensidad que alcanza el mayor entre un piso de 0,1
+puntos porcentuales por año y el P90 de intensidades positivas dentro del ROI:
+\calc{u=\max\{0{,}1;\ P90(\text{intensidades locales positivas})\}}
+Se obtiene un corte para cada periodo. Este \textbf{P90 es espacial}: ordena
+valores de distintas vecindades del territorio, no trimestres de un píxel.
+Si el P90 fuera 0,05, el corte usado sería 0,1.
+
+Supongamos cortes ilustrativos de 0,5 para el periodo previo y 0,7 para el
+reciente. Las intensidades de esta tabla están en puntos porcentuales por año:
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}lrrrX@{}}\toprule
+\textbf{Código} & \textbf{Previa} & \textbf{Reciente} & \textbf{Persist.} & \textbf{Lectura}\\\midrule
+1 & 0,8 & 0,2 & 20\% & Histórico: alta solo antes.\\
+2 & 0,3 & 0,8 & 60\% & Emergente: alta solo ahora.\\
+3 & 0,8 & 0,9 & 60\% & Persistente: ambas altas y persistencia al menos 60\%.\\
+4 & 0,8 & 0,9 & 40\% & Activo en ambos periodos, sin persistencia suficiente.\\
+0 & 0,2 & 0,3 & 0\% & Otras superficies.\\\bottomrule
+\end{tabularx}\end{center}
+Se agrupan píxeles de la misma clase que comparten lado (cuatro vecinos).
+Se retienen componentes de al menos 1 ha: 11 celdas suman 0,99 ha y no alcanzan;
+12 suman 1,08 ha. El polígono del foco abarca una \textit{zona de concentración};
+no es la superficie exacta que perdió cobertura.
+
+\tema{DF07 | Clases TMF dentro de los focos, opcional}
+Describe qué clases originales del mapa de bosque húmedo tropical aparecen
+dentro de cada foco.
+\calc{p_k=100\,\frac{\N(\text{píxeles del foco en la clase TMF }k)}{\N(\text{todos los píxeles del foco})}}
+\ej{Un foco de 100 celdas tiene 60 en una clase, 30 en otra y 10 sin clase reconocida: 60\%, 30\% y 10\%. Se conserva la fila desconocida para completar el total.}
+\limite{Los códigos de DF06 y TMF son categorías, no puntuaciones de prioridad. DF06 es una clasificación descriptiva, no una prueba estadística de hotspots; DF07 no valida de manera independiente sus focos.}
+
+\pagina{topografia}{5. TV01-TV02: inclinación y posición del terreno}
+\tema{TV01 | Pendiente en porcentaje}
+La elevación dice \textit{qué tan alto está el lugar}. La pendiente dice
+\textit{qué tan rápido cambia la altura al desplazarse horizontalmente}.
+\calc{\text{pendiente simple}=100\,\frac{\Delta z}{\Delta d_{\mathrm{horizontal}}}}
+\ej{Subir 20 m en 100 m horizontales da 20\%. No significa 20 grados.}
+En la cuadrícula se combinan los cambios en dos direcciones:
+\calc{P=100\sqrt{g_x^2+g_y^2};\qquad
+ g_x\approx\frac{z_E-z_O}{2r},\quad g_y\approx\frac{z_N-z_S}{2r}}
+Aquí $r$ es el tamaño de celda y $z$ es elevación. El código usa diferencias
+numéricas sobre el DEM y descarta bordes sin vecinos suficientes.
+\textbf{100\% equivale a 45 grados}; 30\% equivale aproximadamente a 16,7 grados.
+
+\tema{TV02 | TPI: altura respecto a los vecinos}
+Responde: \textbf{¿mi celda está más alta o más baja que el terreno cercano?}
+Se compara con la media de vecinos válidos dentro de 500 m, excluyendo el centro:
+\calc{TPI=z_{\mathrm{centro}}-\media(z_{\mathrm{vecinos}})}
+\ej{Centro a 130 m y media vecina de 100 m: TPI = +30 m. Si el centro estuviera a 80 m, TPI = $-20$ m. TPI cercano a cero indica altura semejante al entorno.}
+\begin{center}\includegraphics[width=\linewidth]{topografia.png}\end{center}
+\limite{TPI cambia con el radio: una loma local puede estar dentro de un valle regional. TPI = 0 no prueba que el lugar sea plano. La pendiente no estima por sí sola erosión. El DSM puede estar influido por copas y construcciones.}
+
+\pagina{ndvi}{6. Antes del P10: qué representa el NDVI}
+\tema{Dos bandas para describir una respuesta espectral}
+En el ejercicio se usan la banda roja B04 y la infrarroja cercana B08 de
+Sentinel-2. Una vegetación verde suele absorber bastante luz roja y reflejar
+más infrarrojo cercano. El NDVI resume ese contraste:
+\calc{NDVI=\frac{B08-B04}{B08+B04}}
+Las dos bandas deben estar en la misma escala. La división produce un valor
+sin unidad, normalmente entre $-1$ y $1$ cuando las reflectancias son no negativas.
+
+\ej{Si B08 = 0,50 y B04 = 0,10, entonces
+\[
+NDVI=\frac{0{,}50-0{,}10}{0{,}50+0{,}10}
+=\frac{0{,}40}{0{,}60}=0{,}667.
+\]
+Si ambas bandas fueran 0,20, el NDVI sería 0: no hay contraste entre ellas.}
+Si el denominador no es válido o las observaciones no cumplen la calidad
+requerida, el resultado debe mantenerse sin dato.
+
+\tema{Qué significa que sea alto o bajo}
+\begin{itemize}
+\item Un valor alto indica mayor contraste espectral compatible con vegetación verde bajo esas condiciones de observación.
+\item Un valor bajo puede corresponder a suelo expuesto, agua, cosecha, estación seca, ecosistemas abiertos o problemas de observación.
+\item Un cultivo vigoroso puede tener NDVI alto. Un bosque estacional puede tener valores más bajos en parte del año.
+\end{itemize}
+
+\tema{Qué hacemos en el curso}
+Se preparan cuatro mosaicos trimestrales de 2025. Primero se agregan las bandas
+a la cuadrícula de trabajo; después se calcula un NDVI por trimestre.
+Calcular NDVI con bandas promediadas no es, en general, idéntico a promediar
+los NDVI de los píxeles originales.
+
+\lectura{El NDVI nos habla de una respuesta de la vegetación observada por el sensor. No identifica por sí solo bosque natural, biomasa, degradación ni necesidad de restauración.}
+
+\pagina{p10}{7. TV03 | P10: una lectura del extremo inferior}
+\tema{La intuición}
+El P10 es un percentil cercano a la parte baja de una lista ordenada. Permite
+resumir una condición espectral inferior sin usar exclusivamente el mínimo.
+En este ejercicio se calcula \textbf{por píxel a partir de cuatro NDVI trimestrales}.
+
+\ej{Un píxel tiene los valores trimestrales 0,80; 0,40; 0,70; 0,60.
+Al ordenarlos: $x_1=0{,}40$, $x_2=0{,}60$, $x_3=0{,}70$, $x_4=0{,}80$.}
+Con la interpolación lineal del código, la posición del percentil es
+$h=(n-1)q$, contando desde cero. Para $n=4$ y $q=0{,}10$:
+\calc{h=3\times0{,}10=0{,}30;\qquad
+P10=x_1+0{,}30(x_2-x_1)}
+\calc{P10=0{,}40+0{,}30(0{,}60-0{,}40)=0{,}46}
+Es decir, $P10=0{,}70x_1+0{,}30x_2$. Es una combinación de los dos menores,
+no una selección automática del primer trimestre ni del mínimo.
+\begin{center}\includegraphics[width=.95\linewidth]{p10.png}\end{center}
+\begin{center}\begin{tabular}{@{}lr@{}}\toprule
+Resumen de los mismos cuatro números & Valor\\\midrule
+Mínimo & 0,40\\
+P10 lineal & 0,46\\
+Media & 0,625\\
+Mediana & 0,65\\\bottomrule
+\end{tabular}\end{center}
+\limite{No significa ``10\% de vegetación'', ``10\% de los píxeles'' ni ``10\% de probabilidad''. Con cuatro valores es una aproximación al extremo inferior de compuestos trimestrales, no el P10 de todas las escenas del año. Se exigen cuatro trimestres válidos para TV03.}
+
+\pagina{tv04}{8. TV04 y los controles de vegetación}
+\tema{Cuántos trimestres válidos tiene cada píxel}
+La capa de conteo indica de cuántos trimestres hay información válida:
+\calc{C(x)=\sum_{q=1}^{4}\mathbf{1}(NDVI_q(x)\ \text{es válido})}
+$\mathbf{1}$ vale 1 si se cumple la condición y 0 si no. Si falta un trimestre,
+$C=3$: esa celda no satisface el requisito de cuatro valores utilizado por TV03.
+El módulo 02B exige que los píxeles válidos para NDVI cubran al menos el 95\%
+del ROI terrestre. Esto es cobertura de información, no 95\% de exactitud.
+
+\tema{TV04 | Tipología topo-vegetal}
+Responde: \textbf{¿qué combinación de pendiente y NDVI P10 tiene cada lugar?}
+Se cruzan tres clases de pendiente con tres de NDVI:
+\begin{center}\begin{tabularx}{\linewidth}{@{}Xccc@{}}\toprule
+& \multicolumn{3}{c}{\textbf{NDVI P10}}\\
+\textbf{Pendiente} & $\geq0{,}75$ & $0{,}60$ a $<0{,}75$ & $<0{,}60$\\\midrule
+Baja: $<15\%$ & 1 & 2 & 3\\
+Media: $15$ a $<30\%$ & 4 & 5 & 6\\
+Alta: $\geq30\%$ & 7 & 8 & 9\\\bottomrule
+\end{tabularx}\end{center}
+Para expresar el cruce algebraicamente se usan dos posiciones de fila/columna:
+$s=0,1,2$ para pendiente baja/media/alta y $v=0,1,2$ para NDVI alto/medio/bajo.
+\calc{TV04=1+3s+v}
+\ej{Pendiente de 22\% y P10 de 0,68: $s=1$, $v=1$ y $TV04=1+3+1=5$.
+Pendiente de 35\% y P10 de 0,55: $s=2$, $v=2$ y la clase es 9.}
+
+\tema{Un mismo indicador puede tener dos preferencias}
+En A se asigna mayor valoración a NDVI P10 bajo; en B, a NDVI P10 alto.
+Son hipótesis distintas por objetivo, no dos definiciones diferentes del NDVI.
+Los cortes 0,60 y 0,75 son operativos y pueden explorarse en sensibilidad.
+
+\lectura{TV04 sirve para describir combinaciones. Clase 9 no significa prioridad nueve ni nueve veces más degradación. Antes de interpretar un valor bajo, piense en el uso del suelo y la estacionalidad.}
+
+\pagina{ch123}{9. CH01-CH03: la red y la cercanía a cauces}
+\tema{CH01 | Red hidrográfica y orden de Strahler}
+Se conserva el orden original de HydroRIVERS. En la idea de Strahler, dos
+cauces del mismo orden que confluyen forman uno de orden superior. Si los
+órdenes son distintos, se conserva el mayor:
+\calc{o_{\mathrm{salida}}=\begin{cases}a+1,&a=b\\\max(a,b),&a\ne b\end{cases}}
+\ej{Dos cauces de orden 1 forman uno de orden 2; uno de orden 2 con uno de orden 1 conserva orden 2. El notebook no vuelve a calcular esa jerarquía sobre la red recortada.}
+También se resumen longitudes por orden: se suman las longitudes de los
+segmentos de cada categoría. Orden alto no demuestra mayor prioridad,
+caudal actual ni mejor calidad del agua.
+
+\tema{CH02 | Distancia euclidiana al cauce}
+Responde: \textbf{¿a qué distancia en línea recta está el píxel de cauce más cercano?}
+\calc{d_r(x)=\min_{y\,\in\,\text{cauces rasterizados}}\sqrt{(x_E-y_E)^2+(x_N-y_N)^2}}
+\ej{Una separación de 90 m en una dirección y 120 m en otra da
+$d=\sqrt{90^2+120^2}=150$ m.}
+La red se rasteriza sobre la cuadrícula. La distancia se mide a sus píxeles,
+no exactamente a la margen real del río ni siguiendo el recorrido del agua.
+Fuera del alcance garantizado por el contexto, CH02 se deja sin dato.
+
+\tema{CH03 | Franjas analíticas de distancia}
+Se transforma CH02 en clases excluyentes:
+\begin{center}\begin{tabular}{@{}cl@{}}\toprule
+Código & Distancia al cauce\\\midrule
+1 & De 0 a 30 m, incluidos ambos límites.\\
+2 & Mayor de 30 y hasta 90 m.\\
+3 & Mayor de 90 y hasta 150 m.\\
+0 & Fuera de la franja de 150 m; no asignado a las otras franjas.\\\bottomrule
+\end{tabular}\end{center}
+\ej{Un píxel a 60 m pertenece a la clase 2. Uno a 120 m, a la 3.}
+\limite{Estas franjas sirven al análisis, no representan automáticamente zonas legales de protección. La elegibilidad terrestre se comprueba por separado. La red global puede omitir cauces pequeños.}
+
+\pagina{ch45}{10. CH04-CH05: qué ocurre dentro de la ribera}
+\tema{Una ventana circular recortada por la franja}
+Primero se considera un círculo de 500 m alrededor del píxel. Después se cuenta
+\textbf{solo su parte terrestre dentro de la franja de hasta 150 m de los cauces}.
+No se incluyen todos los usos del círculo exterior a la ribera.
+
+\tema{CH04 | Proporción de bosque ribereño 2020}
+\calc{CH04=100\,\frac{\N(\text{bosque 2020 válido en círculo y franja})}
+{\N(\text{tierra con dato forestal válido en círculo y franja})}}
+\ej{Hay 100 celdas terrestres válidas en esa intersección y 20 son bosque de referencia: CH04 = 20\%. En A se transforma en déficit: $1-20/100=0{,}80$.}
+No se pregunta si el píxel central es bosque: se describe la composición
+forestal de su entorno ribereño. El denominador no es toda la superficie del círculo.
+
+\tema{CH05 | Proporción de pérdida en tierra ribereña}
+Se usa el mismo principio espacial para dos periodos:
+\calc{CH05_T=100\,\frac{\N(\text{tierra con pérdida en }T\text{, círculo y franja})}
+{\N(\text{tierra válida para Hansen en círculo y franja})}}
+\begin{itemize}
+\item \textbf{CH05 histórica:} 2001-2025; se utiliza en A4.
+\item \textbf{CH05 reciente:} 2021-2025; complementa la interpretación.
+\end{itemize}
+\ej{En 100 celdas válidas hay 40 con pérdida histórica y 10 reciente. Los indicadores son 40\% y 10\%. Las recientes están incluidas en las históricas: no deben sumarse como periodos independientes.}
+Los denominadores de CH04 y CH05 pueden diferir si las fuentes tienen
+vacíos distintos. Para producir resultados se exige, entre otros controles,
+al menos 10 píxeles válidos en la ribera local y cobertura mínima de 80\%.
+
+\lectura{CH04 describe cuánto bosque de referencia había alrededor de la ribera. CH05 describe antecedentes de pérdida sobre tierra ribereña. No es correcto restar CH05 a CH04 para obtener el bosque actual: no son un balance forestal sincronizado.}
+CH05 se recalcula restringiendo numerador y denominador a la ribera; no es
+simplemente el mapa DF03 recortado a la franja.
+
+\pagina{ep123}{11. EP01-EP03: identificar y describir fragmentos}
+\tema{EP01 | Identificación de parches forestales}
+Un parche es un conjunto de celdas forestales conectadas. La configuración
+base usa \textbf{ocho vecinos}: cuentan conexiones por lados y por esquinas.
+A cada componente conectado se le asigna un identificador.
+\ej{Dos celdas que se tocan solo en una esquina pertenecen al mismo parche con ocho vecinos; con cuatro vecinos podrían quedar separadas. Los IDs 1 y 2 son nombres, no niveles de calidad.}
+La operación utiliza bosque de referencia 2020 y se realiza sobre el contexto.
+
+\tema{EP02 | Superficie del parche observado}
+\calc{A_p=\N(\text{celdas forestales del parche }p)\times0{,}09\ \text{ha}}
+\ej{Un parche de 200 celdas observadas tiene 18 ha. Puede tener solo 80 celdas dentro del ROI: 7,2 ha dentro del ROI, pero 18 ha observadas en el contexto.}
+Si el parche toca el límite del contexto o información desconocida, su
+superficie real podría ser mayor. Se registra \textit{posible truncamiento}.
+
+\tema{EP03 | Morfología forestal}
+La pregunta es \textbf{¿qué posición geométrica ocupa cada parte del bosque?}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}c l X@{}}\toprule
+Código & Clase & Regla simplificada\\\midrule
+0 & No bosque & Tierra conocida sin bosque de referencia.\\
+1 & Núcleo & Bosque a más de 90 m del fondo no forestal y de lo desconocido.\\
+2 & Borde & Bosque no núcleo sin otra condición especial.\\
+3 & Conexión candidata & Zona no núcleo próxima, hasta 180 m, a dos núcleos del mismo parche.\\
+4 & Islote sin núcleo & Parche no truncado sin núcleo observado, menor de 1 ha.\\
+5 & Fragmento sin núcleo & Igual condición, pero de al menos 1 ha.\\\bottomrule
+\end{tabularx}\end{center}
+\ej{Un píxel forestal a 120 m del no bosque y a más de 180 m de lo desconocido puede formar núcleo. A 60 m del no bosque no alcanza la profundidad de 90 m.}
+\limite{Se excluyen del mapa morfológico las zonas forestales con información desconocida a 180 m o menos. La clase 3 no demuestra que haya un puente indispensable para fauna. Esta clasificación propia no equivale a ejecutar MSPA completo.}
+
+\pagina{ep456}{12. EP04-EP06: distancias, conteos y tamaños}
+\tema{EP04 | Distancia al bosque de referencia}
+Se calcula la distancia mínima en línea recta a un píxel forestal. Se consideran
+\textbf{todos} los parches, incluso los menores de 1 ha:
+\calc{d_f(x)=\min_{y\,\in\,\text{bosque 2020}}\operatorname{distancia}(x,y)}
+\ej{Si el bosque más cercano está a 120 m, EP04 = 120 m. No sabemos por ello si una especie puede desplazarse entre ambos lugares.}
+
+\tema{EP05 | Número de parches distintos cercanos}
+Cuenta, alrededor de una celda no forestal, parches de al menos 1 ha situados
+a no más de 500 m. La salida se satura en tres:
+\calc{EP05(x)=\min\{3;\ \N(\text{parches distintos}\geq1\text{ ha a distancia}\leq500\text{ m})\}}
+\ej{Si hay cuatro parches elegibles, la clase es 3, que significa ``tres o más''. Un parche que aparece en varios lados de la ventana se cuenta una sola vez.}
+No se calcula como cero sobre el bosque: el dominio de EP05 es el no bosque.
+Se controlan vecindades con información desconocida o parches inciertos.
+
+\tema{EP06 | Menor tamaño de los dos parches más próximos}
+Se ordenan los parches elegibles por distancia, se eligen dos \textbf{distintos}
+y se conserva su menor área. Los empates de distancia se resuelven por ID:
+\calc{EP06(x)=\min(A_{p_1},A_{p_2})}
+\begin{center}\includegraphics[width=\linewidth]{parches.png}\end{center}
+\ej{En el esquema hay tres parches elegibles: EP05 = 3. Los dos más cercanos son P1 y P2, por lo que EP06 = $\min(20,100)=20$ ha. P3 es mayor, pero no integra el par más cercano. El dibujo no representa las áreas a escala.}
+\limite{Sin dos vecinos válidos, EP06 es NoData, no cero. Los auxiliares guardan IDs, distancias y posible truncamiento. Los parches pueden estar del mismo lado del píxel: el conteo no demuestra un corredor funcional.}
+
+\pagina{usos}{13. UC01-UC02: usos, coberturas y referencias}
+\tema{UC01 | Composición del ROI}
+Responde: \textbf{¿qué clases de uso/cobertura encontramos y cuánta área ocupan?}
+\calc{S_k=n_k\times0{,}09\ \text{ha};\qquad
+p_k=100\,\frac{n_k}{\N(\text{píxeles del ROI})}}
+\ej{En un ROI de 100 ha hay 40 ha de bosque, 30 de pastos, 20 de cultivos y 10 sin información. Se reportan 40\%, 30\%, 20\% y 10\%. No se elimina el último grupo para recalcular porcentajes mayores.}
+La rutina conserva tres lecturas:
+\begin{itemize}
+\item \textbf{Clase original:} la etiqueta específica de la fuente.
+\item \textbf{Grupo común:} una agrupación para facilitar lectura y comparación.
+\item \textbf{Contexto forestal:} condición inferida de la leyenda, no porcentaje de copa.
+\end{itemize}
+En contexto forestal, 1 identifica clase de bosque sin plantación explícita;
+2, plantación explícita; 3, condición forestal indeterminada; 0, otra clase que
+puede contener árboles; 255, sin información o correspondencia.
+
+\tema{UC02 | Cruce con el bosque de referencia 2020}
+Se cuenta cada combinación entre bosque/no bosque 2020 y el contexto forestal
+de la cartografía complementaria:
+\calc{S_{ij}=\N(\text{píxeles en la combinación }i,j)\times0{,}09\ \text{ha}}
+\ej{Una fila puede indicar 12 ha clasificadas como no bosque en 2020 y como bosque por la otra fuente. Esa discrepancia no prueba por sí sola una ganancia de 12 ha: pueden cambiar fechas, definiciones, resolución y métodos.}
+
+\tema{Las etiquetas de cada fuente importan}
+Las fuentes preparadas son Honduras 2024, Panamá 2021, Trifinio 2024 y
+WorldCover 2021 v200 para el ROI de Costa Rica. En WorldCover:
+\begin{itemize}
+\item Cobertura arbórea no identifica automáticamente uso forestal.
+\item Vegetación herbácea no confirma pastoreo.
+\item Cultivos no distingue por sí solo un sistema agroforestal.
+\end{itemize}
+\lectura{Estas capas ayudan a describir dónde cae la prioridad B. No cambian sus pesos, sus exclusiones ni el bosque 2020 utilizado para calcular la estructura. Una clase mixta conserva su mezcla; no se reparte sin evidencia adicional.}
+
+\pagina{normalizacion}{14. Del indicador al criterio: MC01-MC03}
+\tema{MC01 | ¿Dónde se puede evaluar?}
+La máscara física admite tierra conocida sin bosque 2020. En A exige distancia
+a cauces hasta 150 m; en B, proximidad a dos o más parches elegibles.
+La máscara efectiva exige además datos de todos los criterios con peso positivo.
+\begin{center}\begin{tabularx}{\linewidth}{@{}cX@{}}\toprule
+Código & Significado\\\midrule
+0 & Excluido por una condición conocida.\\
+1 & Elegible físicamente; evaluado en la máscara efectiva.\\
+2 & Indeterminado dentro del ROI por información faltante.\\
+255 & Exterior/NoData de la máscara.\\\bottomrule
+\end{tabularx}\end{center}
+\ej{Un lugar puede cumplir la condición física, pero carecer de NDVI. Con NDVI activo pasa a indeterminado; no se le asigna prioridad cero. Una exclusión conocida prevalece sobre un criterio faltante.}
+Un peso cero desactiva el requisito de información de ese criterio. Los motivos
+de exclusión pueden solaparse; no se suman sus áreas como categorías excluyentes.
+
+\tema{MC02 | Convertir unidades distintas a una escala de 0 a 1}
+Para límites $a<b$, se usa una rampa creciente $g$ o decreciente $h$:
+\calc{g(z;a,b)=\max\!\left(0,\min\!\left(1,\frac{z-a}{b-a}\right)\right),\qquad h=1-g}
+\ej{Para pendiente de 15\% y rampa 0-30\%, $g=15/30=0{,}5$.
+Para distancia al bosque de 100 m y límite de 500 m, $h=1-100/500=0{,}8$.
+A 600 m esa última rampa vale 0, no un número negativo.}
+Una preferencia puede ser creciente, decreciente o por categorías. Normalizar
+expresa una decisión; no convierte el indicador en una verdad ecológica.
+
+\tema{MC03 | Distribuciones y correlación de Spearman}
+Los histogramas muestran valores frecuentes y saturaciones. Spearman resume
+si los \textit{rangos} de dos criterios tienden a variar juntos:
+$\rho_s=\operatorname{corr}(\rango(C_1),\rango(C_2))$.
+\ej{Si uno ordena tres lugares 1,2,3 y otro 3,2,1, la asociación es inversa perfecta: $\rho_s=-1$. Si ambos ordenan igual, $\rho_s=1$.}
+Una correlación baja no prueba independencia ni valida los pesos. Con una
+variable constante, la correlación puede ser indefinida.
+
+\pagina{modeloA}{15. Modelo A: recuperar paisajes ribereños}
+\tema{La combinación lineal ponderada}
+Cada criterio normalizado $C_i$ se multiplica por su peso $w_i$. Luego se suman
+los aportes. Los pesos son no negativos y suman 1.
+\calc{I_A=0{,}20A_1+0{,}25A_2+0{,}15A_3+0{,}15A_4+0{,}10A_5+0{,}15A_6}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}lXl@{}}\toprule
+Criterio & De dónde viene y qué favorece & Función\\\midrule
+A1 & CH02: cercanía al cauce. & $h(d_r;0,150)$\\
+A2 & CH04: menor bosque ribereño de referencia. & $1-CH04/100$\\
+A3 & TV01: mayor pendiente, hasta 30\%. & $g(P;0,30)$\\
+A4 & CH05 histórica: mayor pérdida ribereña. & $CH05/100$\\
+A5 & TV03: NDVI P10 menor. & $h(V;0{,}60,0{,}75)$\\
+A6 & EP04: cercanía al bosque. & $h(d_f;0,500)$\\\bottomrule
+\end{tabularx}\end{center}
+
+\tema{Ejemplo de un píxel elegible con todos los datos}
+\begin{center}\begin{tabularx}{\linewidth}{@{}lXrrr@{}}\toprule
+ & Valor observado & Criterio & Peso & Aporte\\\midrule
+A1 & 30 m al cauce & 0,80 & 0,20 & 0,160\\
+A2 & 20\% de bosque ribereño & 0,80 & 0,25 & 0,200\\
+A3 & 24\% de pendiente & 0,80 & 0,15 & 0,120\\
+A4 & 40\% de pérdida ribereña & 0,40 & 0,15 & 0,060\\
+A5 & P10 de 0,63 & 0,80 & 0,10 & 0,080\\
+A6 & 100 m al bosque & 0,80 & 0,15 & 0,120\\\midrule
+ & Total & & 1,00 & \textbf{0,740}\\\bottomrule
+\end{tabularx}\end{center}
+Por ejemplo, $A_5=1-(0{,}63-0{,}60)/(0{,}75-0{,}60)=0{,}80$.
+Su aporte es $0{,}80\times0{,}10=0{,}080$. Los seis aportes suman 0,740.
+
+\lectura{Este lugar recibe una valoración relativamente alta para el objetivo ribereño bajo estas preferencias. No significa 74\% de éxito ni que deba plantarse sin revisar el sitio.}
+El modelo es compensatorio: un criterio favorable puede compensar otro menos
+favorable. El déficit ribereño y la cercanía al bosque pueden expresar una
+tensión entre necesidad y contexto favorable; no son la misma variable.
+
+\pagina{modeloB}{16. Modelo B y las salidas MC04-MC06}
+\tema{Reconexión estructural entre fragmentos}
+\calc{I_B=0{,}30B_1+0{,}20B_2+0{,}20B_3+0{,}20B_4+0{,}10B_5}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}lXl@{}}\toprule
+ & Preferencia & Valoración\\\midrule
+B1 & EP05: varios parches cercanos. & $0\to0;\ 1\to0{,}25;\ 2\to0{,}75;\ 3\to1$\\
+B2 & EP04: bosque más cercano. & $h(d_f;0,500)$\\
+B3 & EP06: mayor tamaño del menor parche. & $\min(1,\ln(1+A_e)/\ln(1001))$\\
+B4 & DF03: mayor pérdida histórica local. & $DF03/100$\\
+B5 & TV03: NDVI P10 mayor. & $g(V;0{,}60,0{,}75)$\\\bottomrule
+\end{tabularx}\end{center}
+En B3, $A_e$ es el valor numérico del área en hectáreas. El logaritmo reduce
+la dominancia de tamaños extremos y satura a 1\,000 ha. Por ejemplo, 10 ha dan
+aproximadamente 0,347 y 100 ha dan 0,668.
+
+\tema{Ejemplo de otro píxel elegible}
+\begin{center}\begin{tabularx}{\linewidth}{@{}lXrrr@{}}\toprule
+ & Valor observado & Criterio & Peso & Aporte\\\midrule
+B1 & Tres o más parches & 1,000 & 0,30 & 0,300\\
+B2 & 100 m al bosque & 0,800 & 0,20 & 0,160\\
+B3 & Menor parche: 100 ha & 0,668 & 0,20 & 0,134\\
+B4 & Pérdida histórica: 40\% & 0,400 & 0,20 & 0,080\\
+B5 & P10: 0,72 & 0,800 & 0,10 & 0,080\\\midrule
+ & Total, redondeado & & 1,00 & \textbf{0,754}\\\bottomrule
+\end{tabularx}\end{center}
+Con la máscara base solo se admiten EP05 = 2 o 3. Por eso B1 varía entre
+0,75 y 1; su diferencia máxima de aporte es $0{,}30(1-0{,}75)=0{,}075$,
+aunque su peso nominal sea 30\%.
+
+\textbf{MC04} guarda el índice continuo; \textbf{MC05}, las clases;
+\textbf{MC06}, los aportes individuales. Las clases son muy baja $[0;0{,}2)$,
+baja $[0{,}2;0{,}4)$, media $[0{,}4;0{,}6)$, alta $[0{,}6;0{,}8)$ y muy alta
+$[0{,}8;1]$. El ejemplo pertenece a alta.
+
+\limite{Un cero del índice es válido; NoData del índice exportado se codifica como $-9999$. Un 0,754 en B no tiene el mismo significado ecológico que un 0,754 en A. Los dos modelos se interpretan por separado.}
+
+\pagina{territorio}{17. Interpretar sitios, hexágonos y usos}
+\tema{Sitios A | Agrupar píxeles ribereños prioritarios}
+Se agrupan píxeles de clases alta y muy alta que se conectan por ocho vecinos.
+Para un grupo de $n$ píxeles, su área es $0{,}09n$ ha y su índice medio es
+$\bar I=\sum I(x)/n$. Se ordenan por área, índice medio e ID; se muestran hasta cinco.
+\ej{Un grupo de 100 píxeles prioritarios tiene 9 ha. Si la suma de índices es 72, su media es 0,72. Es un candidato para revisar, no un tramo hidrológico validado.}
+
+\tema{Sitios B | Concentración dentro de hexágonos}
+La malla base tiene hexágonos de 100 ha nominales. Para cada unidad:
+\calc{C_h=100\,\frac{\N(\text{píxeles B altos o muy altos en el hexágono})}
+{\N(\text{todos los píxeles del ROI en ese hexágono})}}
+\ej{Una unidad contiene 80 ha del ROI: 20 ha prioritarias, 30 evaluadas de prioridad menor y 30 excluidas o indeterminadas. Su concentración es $100\times20/80=25\%$, no $20/50=40\%$.}
+Se ordena por concentración, hectáreas prioritarias e ID, con controles para
+unidades parciales. Se seleccionan hasta cinco. No se recomienda intervenir
+todo el hexágono. El mapa a 30 m conserva el detalle principal.
+
+\tema{B por usos | Dos porcentajes que conviene distinguir}
+\calc{p_{u,\mathrm{prioridad}}=100\,\frac{S_{\mathrm{prioritaria},u}}{S_{\mathrm{prioritaria,total}}}}
+\calc{p_{\mathrm{prioridad},u}=100\,\frac{S_{\mathrm{prioritaria},u}}{S_{u,\mathrm{ROI}}}}
+\ej{La prioridad B suma 100 ha: 40 en pastos, 30 en cultivos, 20 en otras clases y 10 sin información. Los pastos son 40\% de la prioridad. Si todo el ROI tiene 200 ha de pastos, el porcentaje prioritario de esos pastos es 20\%.}
+La composición de un sitio usa \textbf{solo sus píxeles prioritarios} como total.
+El aporte medio de cada criterio en las fichas se calcula en esos mismos píxeles;
+la suma de aportes medios coincide con su índice medio.
+
+\lectura{El cruce por usos conserva las 100 ha de prioridad, incluidos los vacíos. No cambia el índice ni el orden de los sitios. Informa en qué usos se ubica la prioridad, no qué práctica debe ejecutarse allí.}
+
+\pagina{sensibilidad}{18. 03C: qué cambia al cambiar las preferencias}
+\textbf{SC01} guarda escenarios de A o B. \textbf{SC02} resume diferencias y
+estabilidad. SC03-SC05 son mapas y gráficos de comparación. El notebook 03C
+es sensibilidad de A/B; no es un tercer modelo agroforestal calculado.
+
+Se comparan una base y dos alternativas de pesos por objetivo. El modo avanzado
+puede cambiar algunas funciones o excluir un criterio. No cambia los radios ni
+las restricciones físicas. Al excluir un criterio, se reescalan los pesos restantes
+para que vuelvan a sumar 1.
+
+\tema{Diferencia y diferencia absoluta media}
+\calc{\Delta(x)=I_{\mathrm{alternativo}}(x)-I_{\mathrm{base}}(x);\qquad
+MAE=\frac{1}{n}\sum_{x\,\in\,V}|\Delta(x)|}
+$V$ contiene píxeles evaluados en ambos escenarios; $n$ es su número de píxeles.
+\ej{Pasar de 0,62 a 0,70 da $\Delta=+0{,}08$. Para tres diferencias $+0{,}10$,
+$-0{,}20$ y 0, el MAE es $(0{,}10+0{,}20+0)/3=0{,}10$. No es error de predicción: mide cuánto cambió la valoración.}
+
+\tema{Coincidencia espacial de la prioridad: Jaccard}
+\calc{J=\frac{|H_0\cap H_s|}{|H_0\cup H_s|}}
+$H_0$ y $H_s$ son los conjuntos de prioridad alta/muy alta sobre el dominio común.
+\ej{La base marca a,b,c,d; la alternativa marca b,c,d,e. Coinciden en tres y su unión contiene cinco: $J=3/5=0{,}60$. Si la unión está vacía, no se asigna un valor interpretable.}
+
+\tema{Rango, desviación y frecuencia entre tres escenarios de pesos}
+\calc{R=I_{\max}-I_{\min};\qquad
+\sigma=\sqrt{\frac{\sum_{s=1}^{3}(I_s-\bar I)^2}{3}}}
+\calc{F=\N(I_s\geq0{,}60);\qquad f=F/3}
+\ej{Para 0,58; 0,62; 0,70, el rango es 0,12, la media 0,633 y la desviación aproximadamente 0,050. Dos de tres escenarios alcanzan 0,60: $F=2$ y $f=0{,}667$.}
+\limite{La frecuencia no es probabilidad de éxito. Se calcula donde los tres escenarios tienen datos. Las entradas/salidas del dominio evaluable se reportan aparte de las áreas que ganan o pierden prioridad dentro del dominio común.}
+
+\pagina{repaso}{19. Repaso para explicar sin leer el código}
+\tema{Preguntas para practicar}
+\begin{enumerate}
+\item Hay 200 píxeles de pérdida en un mapa de 30 m. ¿Cuántas hectáreas representan?
+\item En una ventana hay 800 celdas terrestres válidas y 40 con pérdida. ¿Cuál es su densidad? ¿Es una tasa anual?
+\item El terreno sube 15 m en 100 m horizontales. ¿Cuál es la pendiente? ¿Son 15 grados?
+\item Una celda está a 900 m de elevación y sus vecinos promedian 950 m. ¿Cuál es su TPI? ¿Es necesariamente una zona baja a escala nacional?
+\item Los cuatro NDVI ordenados son 0,30; 0,50; 0,70; 0,90. ¿Cuál es su P10 lineal?
+\item ¿Qué tiene en común y qué diferencia al P10 del NDVI y al P90 de DF06?
+\item Los dos parches elegibles más próximos tienen 5 y 200 ha. Otro de 500 ha está más lejos. ¿Cuál es EP06?
+\item Un ROI tiene 300 ha de pastos; 60 son prioritarias. Toda la prioridad B suma 150 ha. Calcule los dos porcentajes posibles.
+\item Un píxel tiene índice 0; otro es indeterminado. ¿Son equivalentes?
+\item B recibe 0,80. ¿Eso demuestra 80\% de probabilidad de restauración exitosa?
+\end{enumerate}
+
+\tema{Respuestas breves}
+\begin{enumerate}
+\item $200\times0{,}09=18$ ha.
+\item $100\times40/800=5\%$. Es proporción acumulada del periodo, no tasa anual.
+\item 15\%. Los grados son otra unidad angular; $\theta=\arctan(0{,}15)\approx8{,}53^\circ$.
+\item $900-950=-50$ m. Solo expresa posición relativa a esa vecindad.
+\item $0{,}30+0{,}30(0{,}50-0{,}30)=0{,}36$.
+\item Ambos ordenan una lista. El P10 resume cuatro trimestres del mismo píxel; el P90 de DF06 ordena intensidades de distintas vecindades del ROI.
+\item $\min(5,200)=5$ ha. No se elige el parche mayor de toda la ventana.
+\item Pastos como parte de la prioridad: $60/150=40\%$. Parte prioritaria de los pastos: $60/300=20\%$.
+\item No. El primero fue evaluado y tiene valor cero; del segundo falta información.
+\item No. Expresa una valoración relativa bajo criterios, pesos y restricciones exploratorios.
+\end{enumerate}
+
+\pagina{consulta}{20. Consulta rápida y lecturas}
+\begin{tabularx}{\linewidth}{@{}lXl@{}}\toprule
+\textbf{Familia} & \textbf{Qué conviene recordar} & \textbf{Página}\\\midrule
+DF01-DF02 & Año y hectáreas detectadas por año. & 3\\
+DF03 & Proporción histórica sobre tierra válida. & 3\\
+DF04-DF05 & Intensidad reciente y años localmente activos. & 4\\
+DF06-DF07 & Tipos de foco y composición por clases TMF. & 5\\
+TV01-TV02 & Pendiente en \%; altura relativa en metros. & 6\\
+NDVI / TV03 & Contraste espectral / percentil temporal inferior. & 7-8\\
+TV04 & Nueve categorías topo-vegetales, sin orden de prioridad. & 9\\
+CH01-CH03 & Jerarquía original, distancia y franjas. & 10\\
+CH04-CH05 & Bosque y pérdida restringidos a la ribera. & 11\\
+EP01-EP03 & Identidad, área y morfología de fragmentos. & 12\\
+EP04-EP06 & Distancia, número de vecinos y menor tamaño del par. & 13\\
+UC01-UC02 & Composición y contraste de referencias. & 14\\
+MC01-MC03 & Elegibilidad, normalización y diagnóstico. & 15\\
+A / B & Dos objetivos independientes. & 16-17\\
+MC04-MC06 & Índice, clases y aportes individuales. & 17\\
+03B & Sitios y porcentajes con denominadores explícitos. & 18\\
+SC01-SC05 & Escenarios, estabilidad y comunicación de cambios. & 19\\\bottomrule
+\end{tabularx}
+
+\tema{Lecturas para profundizar}
+\small
+\begin{itemize}
+\item \textbf{ROAM, UICN y WRI (2014).} Objetivos, criterios y discusión de oportunidades con actores. \href{https://iucn.org/resources/grey-literature/guide-restoration-opportunities-assessment-methodology-roam}{Guía oficial}.
+\item \textbf{Malczewski (2000).} Combinación lineal ponderada en SIG. \href{https://doi.org/10.1111/1467-9671.00035}{Consultar artículo}.
+\item \textbf{Rappaport et al. (2015).} Dinámica espacial y temporal para orientar prioridades. \href{https://doi.org/10.1111/1365-2664.12405}{Consultar artículo}.
+\item \textbf{Tambosi et al. (2014).} Cantidad de hábitat y conectividad del paisaje. \href{https://doi.org/10.1111/rec.12049}{Consultar artículo}.
+\item \textbf{Sweeney y Newbold (2014).} Funciones y anchos de franjas ribereñas. \href{https://doi.org/10.1111/jawr.12203}{Consultar artículo}.
+\item \textbf{Hansen et al. (2013).} Fuente de pérdida de cobertura arbórea. \href{https://doi.org/10.1126/science.1244693}{Consultar artículo}.
+\end{itemize}
+\normalsize
+\textbf{Fuentes directas de esta guía:} notebooks 01, 02A-02D y 03A-03C;
+módulo de interpretación de coberturas; manual y acuerdos metodológicos del
+proyecto. La guía GIZ-FDV de Flores y Jiménez (2021), aportada al proyecto,
+es un antecedente regional de índices por práctica. Las referencias respaldan
+conceptos; no validan automáticamente nuestros pesos, cortes o radios.
+\end{document}

@@ -28,7 +28,7 @@ def main():
                 if p.is_absolute() or ".." in p.parts:raise ValueError("Ruta de archivo no portable")
                 if name.startswith(("data/downloads/","data/processed/","outputs/","workspace_restauracion/",".git/")):
                     raise ValueError("El paquete incorpora una carpeta de ejecución")
-                if name.startswith(("notebooks/","src/","config/","scripts/","assets/","data/","tests/")):
+                if name.startswith(("notebooks/","utilidades/","src/","config/","scripts/","assets/","data/","tests/")):
                     payload[name]=hashlib.sha256(z.read(name)).hexdigest()
             z.extractall(clean)
         commands={

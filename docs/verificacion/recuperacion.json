@@ -1,0 +1,23 @@
+{
+  "fecha": "2026-12-08",
+  "reduccion": {
+    "zip": "/media/crisvolcano/CrisVolcano/Consultoria_GIZ/Metodologia_priorizacion_restauracion/priorizacion_ejercicio/outputs/recuperacion/3b2a39a3824d_continuidad.zip",
+    "archivos": 53,
+    "original_mb": 661.68,
+    "continuidad_mb": 97.03
+  },
+  "recuperacion": {
+    "country_code": "HND",
+    "roi_id": "rio_platano_amortiguamiento",
+    "grid_id": "3b2a39a3824d",
+    "rasteres_alineados": 16,
+    "cobertura": "hnd_mapa_forestal_2024",
+    "reutilizado": false,
+    "archivos": 53,
+    "raw_excluido": true
+  },
+  "repeticion_sin_sobrescritura": "ok",
+  "original_sin_cambios": "ok",
+  "funciones_notebook": "ejecutadas directamente",
+  "alcance": "Recuperación local del ZIP real; montaje y transferencia de Colab no ejecutados aquí"
+}
